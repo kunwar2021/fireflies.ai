@@ -1,0 +1,161 @@
+"use client";
+
+import { useEffect, useMemo } from "react";
+import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import type { AudioSyncState } from "@/hooks/useAudioSync";
+import { cn, formatTimestamp } from "@/lib/format";
+import type { ChapterOut } from "@/lib/types";
+
+interface AudioPlayerBarProps {
+  audio: AudioSyncState;
+  chapters: ChapterOut[];
+}
+
+const BAR_COUNT = 44;
+const WAVEFORM_HEIGHTS = Array.from({ length: BAR_COUNT }, (_, i) => {
+  const wave = Math.sin(i * 0.62) * 26 + Math.cos(i * 1.15) * 18;
+  return Math.round(Math.min(96, Math.max(26, 56 + wave)));
+});
+
+export function AudioPlayerBar({ audio, chapters }: AudioPlayerBarProps) {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.code !== "Space") return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName?.toLowerCase();
+      if (
+        tag === "input" ||
+        tag === "textarea" ||
+        tag === "select" ||
+        target?.isContentEditable
+      ) {
+        return;
+      }
+      e.preventDefault();
+      audio.togglePlay();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [audio]);
+
+  const progressRatio =
+    audio.duration > 0 ? audio.currentTime / audio.duration : 0;
+  const playedBars = Math.round(progressRatio * BAR_COUNT);
+
+  const chapterBarIndices = useMemo(() => {
+    const set = new Set<number>();
+    for (const ch of chapters) {
+      if (audio.duration <= 0) continue;
+      const idx = Math.min(
+        BAR_COUNT - 1,
+        Math.max(0, Math.round((ch.start_time_seconds / audio.duration) * BAR_COUNT))
+      );
+      set.add(idx);
+    }
+    return set;
+  }, [chapters, audio.duration]);
+
+  return (
+    <footer className="h-[72px] shrink-0 bg-white dark:bg-[#131620] border-t border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between gap-4 sm:gap-6 no-print">
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          type="button"
+          onClick={() => audio.skip(-10)}
+          title="Rewind 10 seconds"
+          className="w-9 h-8 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white text-[12px] font-medium tabular-nums transition-colors"
+        >
+          -10s
+        </button>
+
+        <button
+          type="button"
+          onClick={audio.togglePlay}
+          aria-label={audio.isPlaying ? "Pause playback" : "Start playback"}
+          className="w-10 h-10 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white flex items-center justify-center transition-all active:scale-95 shadow-sm"
+        >
+          {audio.isPlaying ? (
+            <Pause className="w-4.5 h-4.5 fill-current" />
+          ) : (
+            <Play className="w-4.5 h-4.5 fill-current ml-0.5" />
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => audio.skip(10)}
+          title="Forward 10 seconds"
+          className="w-9 h-8 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white text-[12px] font-medium tabular-nums transition-colors"
+        >
+          +10s
+        </button>
+      </div>
+
+      <div className="flex-1 grid grid-cols-[repeat(44,minmax(0,1fr))] items-center gap-[2px] sm:gap-[3px] h-9 min-w-0 overflow-hidden select-none">
+        {WAVEFORM_HEIGHTS.map((height, idx) => {
+          const isPlayed = idx < playedBars;
+          const isChapter = chapterBarIndices.has(idx);
+          const barTime = ((idx + 0.5) / BAR_COUNT) * audio.duration;
+          return (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => audio.seek(barTime)}
+              title={`Seek to ${formatTimestamp(barTime)}`}
+              aria-label={`Seek to ${formatTimestamp(barTime)}`}
+              style={{ height: `${height}%` }}
+              className={cn(
+                "w-full rounded-full transition-colors cursor-pointer",
+                isPlayed
+                  ? "bg-[#7C3AED]"
+                  : "bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600",
+                isChapter && "ring-1 ring-[#C4B5FD] dark:ring-[#7C3AED]/70"
+              )}
+            />
+          );
+        })}
+      </div>
+
+      <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+        <span className="text-[12.5px] font-medium text-slate-800 dark:text-slate-200 tabular-nums whitespace-nowrap">
+          {formatTimestamp(audio.currentTime)}{" "}
+          <span className="text-slate-400 dark:text-slate-500">
+            / {formatTimestamp(audio.duration)}
+          </span>
+        </span>
+
+        <button
+          type="button"
+          onClick={audio.cycleSpeed}
+          title="Cycle playback speed"
+          className="h-7 px-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0E14] hover:bg-[#EDE9FE] dark:hover:bg-[#7C3AED]/25 hover:text-[#6D28D9] dark:hover:text-[#DDD6FE] text-[12px] font-medium text-slate-700 dark:text-slate-200 tabular-nums transition-colors"
+        >
+          {audio.speed}x
+        </button>
+
+        <div className="hidden sm:flex items-center gap-2">
+          <button
+            type="button"
+            onClick={audio.toggleMute}
+            aria-label={audio.isMuted ? "Unmute" : "Mute"}
+            className="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+          >
+            {audio.isMuted || audio.volume === 0 ? (
+              <VolumeX className="w-4 h-4" />
+            ) : (
+              <Volume2 className="w-4 h-4" />
+            )}
+          </button>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={audio.isMuted ? 0 : audio.volume}
+            onChange={(e) => audio.setVolume(Number(e.target.value))}
+            aria-label="Volume"
+            className="w-20 accent-[#7C3AED] h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full cursor-pointer"
+          />
+        </div>
+      </div>
+    </footer>
+  );
+}
