@@ -19,6 +19,9 @@ def _enable_sqlite_foreign_keys(dbapi_connection, _connection_record) -> None:
     if isinstance(dbapi_connection, sqlite3.Connection):
         cursor = dbapi_connection.cursor()
         cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.execute("PRAGMA busy_timeout=5000")
+        cursor.execute("PRAGMA journal_mode=WAL")
+        cursor.execute("PRAGMA synchronous=NORMAL")
         cursor.close()
 
 
@@ -36,8 +39,12 @@ def _ensure_sqlite_parent_dir(database_url: str) -> None:
 def create_app_engine(database_url: str | None = None) -> Engine:
     url = database_url or get_settings().database_url
     _ensure_sqlite_parent_dir(url)
-    connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
-    return create_engine(url, connect_args=connect_args, future=True)
+    connect_args = (
+        {"check_same_thread": False, "timeout": 30}
+        if url.startswith("sqlite")
+        else {}
+    )
+    return create_engine(url, connect_args=connect_args, pool_pre_ping=True, future=True)
 
 
 engine = create_app_engine()

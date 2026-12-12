@@ -31,6 +31,41 @@ export class ApiError extends Error {
   }
 }
 
+const TRANSIENT_STATUSES = new Set([502, 503, 504]);
+
+async function fetchWithRetry(
+  url: string,
+  options: RequestInit,
+  method: string
+): Promise<Response> {
+  const maxAttempts = method === "GET" ? 3 : 1;
+  let lastError: unknown;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      const res = await fetch(url, options);
+      if (
+        attempt < maxAttempts &&
+        TRANSIENT_STATUSES.has(res.status)
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, attempt * 900));
+        continue;
+      }
+      return res;
+    } catch (err) {
+      lastError = err;
+      if (attempt < maxAttempts) {
+        await new Promise((resolve) => setTimeout(resolve, attempt * 900));
+        continue;
+      }
+    }
+  }
+
+  throw lastError instanceof Error
+    ? lastError
+    : new Error("Network error while reaching backend");
+}
+
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const isFormData =
     typeof FormData !== "undefined" && init?.body instanceof FormData;
@@ -40,11 +75,16 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
     headers.set("Content-Type", "application/json");
   }
 
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers,
-    cache: "no-store",
-  });
+  const method = (init?.method || "GET").toUpperCase();
+  const res = await fetchWithRetry(
+    `${API_BASE}${path}`,
+    {
+      ...init,
+      headers,
+      cache: "no-store",
+    },
+    method
+  );
 
   if (!res.ok) {
     let detail = `Request failed (${res.status})`;
