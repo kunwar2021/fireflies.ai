@@ -359,7 +359,7 @@ def generate_ask_fred_reply(meeting: Meeting, question: str) -> tuple[str, list[
 
     transcript_context = "\n".join(
         f"[{format_timestamp(s.start_time_seconds)}] ({round(s.start_time_seconds, 1)}s) {s.speaker_name}: {s.text}"
-        for s in segments[:120]
+        for s in segments[:3000]
     )
     system_prompt = (
         "You are AskFred, a precise meeting assistant. Answer the user's question directly and concisely "

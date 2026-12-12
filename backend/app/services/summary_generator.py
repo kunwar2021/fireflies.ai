@@ -334,7 +334,7 @@ def generate_meeting_insights(
 
     transcript_lines = "\n".join(
         f"[{format_timestamp(s.start_time_seconds)} - {format_timestamp(s.end_time_seconds)}] {s.speaker_name}: {s.text}"
-        for s in segments[:120]
+        for s in segments[:3000]
     )
     system_prompt = (
         "You are an expert meeting assistant. Return valid JSON matching the requested schema. "

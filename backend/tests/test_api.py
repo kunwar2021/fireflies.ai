@@ -692,3 +692,52 @@ def test_ask_fred_partial_match_closest_related_lines(client: TestClient) -> Non
     assert unrelated.status_code == 200
     assert "wasn't discussed" in unrelated.json()["content"].lower()
     assert unrelated.json()["citations"] == []
+
+
+def test_long_transcript_passes_segments_past_120_to_llm(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from app.core import config
+    from app.services import llm_client
+
+    monkeypatch.setenv("GEMINI_API_KEY", "dummy-test-key")
+    config.get_settings.cache_clear()
+    captured_prompts: list[str] = []
+
+    def _mock_gemini(_key: str, _sys: str, user_prompt: str) -> str:
+        captured_prompts.append(user_prompt)
+        if '"summary_overview"' in user_prompt or "Total duration_seconds" in user_prompt:
+            return (
+                '{"summary_overview": "Long call summary.", "summary_bullets": ["Redis TTL updated."], '
+                '"sentiment": "neutral", "chapters": [{"title": "Cache", "summary": "Redis TTL.", '
+                '"start_time_seconds": 0, "end_time_seconds": 400}], "action_items": []}'
+            )
+        return (
+            '{"answer": "Redis cache TTL is 900 seconds [05:58].", '
+            '"citations": [{"timestamp_seconds": 358, "speaker_name": "Elena Lin", "excerpt": "Redis cache TTL is 900 seconds."}]}'
+        )
+
+    monkeypatch.setattr(llm_client, "_call_gemini", _mock_gemini)
+
+    lines = [
+        f"[{i * 2 // 60:02d}:{i * 2 % 60:02d}] Elena Lin: "
+        + ("Redis cache TTL is 900 seconds." if i == 179 else f"Routine status update line {i + 1}.")
+        for i in range(200)
+    ]
+    created = client.post(
+        "/api/meetings",
+        json={"title": "Long Call Limit Check", "transcript_text": "\n".join(lines)},
+    )
+    assert created.status_code == 201
+    mid = created.json()["id"]
+
+    ask_resp = client.post(
+        f"/api/meetings/{mid}/ask",
+        json={"question": "What is the Redis cache TTL?"},
+    )
+    assert ask_resp.status_code == 200
+    assert "900 seconds" in ask_resp.json()["content"]
+    assert len(captured_prompts) == 2
+    assert "Redis cache TTL is 900 seconds." in captured_prompts[0]
+    assert "Redis cache TTL is 900 seconds." in captured_prompts[1]
+    config.get_settings.cache_clear()

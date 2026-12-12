@@ -215,3 +215,9 @@ npm run build
 - **User Identity:** Assumes a default logged-in workspace user (`Elena Lin`) as real authentication is out of scope.
 - **Audio Playback:** Real speech-to-text and raw audio recording are out of scope; the media player uses a synchronized playback clock and 44-bar waveform scrubber paired with Web Audio feedback so clicking transcript lines, chapter pills, or AskFred citations seeks accurately.
 - **Dual-Mode AI:** Summary and AskFred endpoints work offline with deterministic extraction or with a live LLM when `GEMINI_API_KEY` / `OPENAI_API_KEY` is set in Railway Variables (alongside `GEMINI_MODEL`, defaulting to `gemini-3.5-flash-lite`).
+
+---
+
+## Known limitations
+
+- Participants are stored per meeting; a production version would use a people table with a join table.
