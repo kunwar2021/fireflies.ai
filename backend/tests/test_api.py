@@ -604,7 +604,7 @@ def test_utc_datetimes_and_gemini_model_setting(client: TestClient, monkeypatch:
     out_failover = llm_client._call_gemini("dummy-key", "sys", "usr")
     assert "next Tuesday" in out_failover
     assert "gemini-3.8-flash" in failover_urls[0]
-    assert "gemini-3.6-flash" in failover_urls[1]
+    assert "gemini-3.5-flash-lite" in failover_urls[1]
     config.get_settings.cache_clear()
 
 

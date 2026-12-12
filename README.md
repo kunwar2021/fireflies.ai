@@ -80,7 +80,7 @@ A full-stack meeting assistant web app inspired by **Fireflies.ai**, built with 
 
 - **Relational Integrity on SQLite:** SQLite disables foreign-key enforcement per connection by default. `backend/app/core/database.py` registers a SQLAlchemy `connect` listener running `PRAGMA foreign_keys=ON` so `ON DELETE CASCADE` and `ON DELETE SET NULL` behave reliably when deleting meetings, segments, or participants.
 - **Duration-Weighted Speaker Analytics:** Rather than counting speaker turns, `transcript_parser.py` computes `talk_time_seconds` and `talk_percentage` from actual `(end_time_seconds - start_time_seconds)` segment durations. When plain-text transcripts omit timestamps, sequential timestamps are estimated at ~140 words per minute.
-- **Dual-Mode Summary & AskFred Engine:** `summary_generator.py` and `ask_fred_service.py` call Gemini (`GEMINI_MODEL`, default `gemini-3.8-flash`) or OpenAI (`gpt-4o-mini`) when `GEMINI_API_KEY` or `OPENAI_API_KEY` is configured on the backend, with Pydantic schema validation and timestamp clamping. When no key is configured (or an upstream call fails), both fall back cleanly to deterministic extraction (commitment-phrase action items, time-window chapters, topic-bigram retrieval, and explicit unmentioned-topic detection).
+- **Dual-Mode Summary & AskFred Engine:** `summary_generator.py` and `ask_fred_service.py` call Gemini (`GEMINI_MODEL`, default `gemini-3.5-flash-lite`) or OpenAI (`gpt-4o-mini`) when `GEMINI_API_KEY` or `OPENAI_API_KEY` is configured on the backend, with Pydantic schema validation and timestamp clamping. When no key is configured (or an upstream call fails), both fall back cleanly to deterministic extraction (commitment-phrase action items, time-window chapters, topic-bigram retrieval, and explicit unmentioned-topic detection).
 - **UTC Datetime Normalization:** SQLite stores `DateTime` columns without timezone metadata; `backend/app/schemas/meeting.py` normalizes stored datetimes via a Pydantic `AfterValidator` (`UTCDatetime`) so API responses always emit explicit UTC offsets (`Z` / `+00:00`) and render accurately across timezones.
 - **Single-Clock Audio-Transcript Sync:** `useAudioSync` drives the bottom 44-bar waveform seekbar, tabular elapsed timer, playback speeds (`1x`–`2x`), chapter tracking, and active transcript line highlighting from a single clock source so seeking by clicking a transcript line, chapter pill, or AskFred citation stays synchronized.
 
@@ -159,7 +159,7 @@ python -m venv .venv
 
 pip install -r requirements.txt
 cp .env.example .env
-# Optional: set GEMINI_API_KEY (and GEMINI_MODEL, default gemini-3.8-flash) or OPENAI_API_KEY inside backend/.env
+# Optional: set GEMINI_API_KEY (and GEMINI_MODEL, default gemini-3.5-flash-lite) or OPENAI_API_KEY inside backend/.env
 uvicorn app.main:app --reload --port 8000
 ```
 
@@ -214,4 +214,4 @@ npm run build
 
 - **User Identity:** Assumes a default logged-in workspace user (`Elena Lin`) as real authentication is out of scope.
 - **Audio Playback:** Real speech-to-text and raw audio recording are out of scope; the media player uses a synchronized playback clock and 44-bar waveform scrubber paired with Web Audio feedback so clicking transcript lines, chapter pills, or AskFred citations seeks accurately.
-- **Dual-Mode AI:** Summary and AskFred endpoints work offline with deterministic extraction or with a live LLM when `GEMINI_API_KEY` / `OPENAI_API_KEY` is set in Railway Variables (alongside `GEMINI_MODEL`, defaulting to `gemini-3.8-flash`).
+- **Dual-Mode AI:** Summary and AskFred endpoints work offline with deterministic extraction or with a live LLM when `GEMINI_API_KEY` / `OPENAI_API_KEY` is set in Railway Variables (alongside `GEMINI_MODEL`, defaulting to `gemini-3.5-flash-lite`).

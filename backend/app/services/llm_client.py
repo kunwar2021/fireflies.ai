@@ -42,14 +42,14 @@ def call_llm_structured(system_prompt: str, user_prompt: str, response_model: ty
 
 
 _FALLBACK_GEMINI_MODELS = (
-    "gemini-3.6-flash",
-    "gemini-3.5-flash",
     "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
 )
 
 
 def _call_gemini(api_key: str, system_prompt: str, user_prompt: str) -> str:
-    primary = get_settings().gemini_model.strip() or "gemini-3.8-flash"
+    primary = get_settings().gemini_model.strip() or "gemini-3.5-flash-lite"
     candidates = list(dict.fromkeys([primary, *_FALLBACK_GEMINI_MODELS]))
     headers = {"x-goog-api-key": api_key}
     payload = {
