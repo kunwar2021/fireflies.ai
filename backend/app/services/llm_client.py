@@ -41,9 +41,17 @@ def call_llm_structured(system_prompt: str, user_prompt: str, response_model: ty
         return None
 
 
+_FALLBACK_GEMINI_MODELS = (
+    "gemini-3.6-flash",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
+)
+
+
 def _call_gemini(api_key: str, system_prompt: str, user_prompt: str) -> str:
-    model = get_settings().gemini_model.strip() or "gemini-3.8-flash"
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    primary = get_settings().gemini_model.strip() or "gemini-3.8-flash"
+    candidates = list(dict.fromkeys([primary, *_FALLBACK_GEMINI_MODELS]))
+    headers = {"x-goog-api-key": api_key}
     payload = {
         "systemInstruction": {"parts": [{"text": system_prompt}]},
         "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
@@ -52,11 +60,34 @@ def _call_gemini(api_key: str, system_prompt: str, user_prompt: str) -> str:
             "responseMimeType": "application/json",
         },
     }
-    with httpx.Client(timeout=25.0) as client:
-        response = client.post(url, json=payload)
-        response.raise_for_status()
-        data = response.json()
-    return data["candidates"][0]["content"]["parts"][0]["text"]
+
+    last_exc: httpx.HTTPError | None = None
+    with httpx.Client(timeout=12.0) as client:
+        for model in candidates:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+            try:
+                response = client.post(url, json=payload, headers=headers)
+                if response.status_code in {404, 429, 500, 502, 503, 504} and model != candidates[-1]:
+                    logger.warning("Gemini model %s returned HTTP %s, trying fallback model.", model, response.status_code)
+                    continue
+                response.raise_for_status()
+                data = response.json()
+                return data["candidates"][0]["content"]["parts"][0]["text"]
+            except httpx.TimeoutException as exc:
+                last_exc = exc
+                if model != candidates[-1]:
+                    logger.warning("Gemini model %s timed out, trying fallback model.", model)
+                    continue
+                raise
+            except httpx.HTTPError as exc:
+                last_exc = exc
+                if model != candidates[-1]:
+                    continue
+                raise
+
+    if last_exc is not None:
+        raise last_exc
+    raise RuntimeError("No Gemini model candidates available.")
 
 
 def _call_openai(api_key: str, system_prompt: str, user_prompt: str) -> str:

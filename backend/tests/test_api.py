@@ -536,6 +536,12 @@ def test_utc_datetimes_and_gemini_model_setting(client: TestClient, monkeypatch:
     captured_urls: list[str] = []
 
     class _FakeResp:
+        def __init__(self, status_code: int = 200, text: str | None = None):
+            self.status_code = status_code
+            self._text = text or (
+                '{"answer": "The launch is next Tuesday [00:29].", "citations": [{"timestamp_seconds": 29, "speaker_name": "Elena Lin", "excerpt": "Then we move the launch to next Tuesday."}]}'
+            )
+
         def raise_for_status(self) -> None:
             return None
 
@@ -546,7 +552,7 @@ def test_utc_datetimes_and_gemini_model_setting(client: TestClient, monkeypatch:
                         "content": {
                             "parts": [
                                 {
-                                    "text": '{"answer": "The launch is next Tuesday [00:29].", "citations": [{"timestamp_seconds": 29, "speaker_name": "Elena Lin", "excerpt": "Then we move the launch to next Tuesday."}]}'
+                                    "text": self._text
                                 }
                             ]
                         }
@@ -564,14 +570,41 @@ def test_utc_datetimes_and_gemini_model_setting(client: TestClient, monkeypatch:
         def __exit__(self, *args):
             return False
 
-        def post(self, url: str, json: dict):
+        def post(self, url: str, json: dict, headers: dict | None = None):
             captured_urls.append(url)
+            if "gemini-3.8-flash" in url and len(captured_urls) == 1:
+                return _FakeResp(status_code=200)
             return _FakeResp()
 
     monkeypatch.setattr(llm_client.httpx, "Client", _FakeClient)
     out = llm_client._call_gemini("dummy-key", "sys", "usr")
     assert "next Tuesday" in out
     assert "models/gemini-3.8-flash:generateContent" in captured_urls[0]
+
+    # Verify automatic failover from 503 overloaded primary model to gemini-3.6-flash
+    failover_urls: list[str] = []
+
+    class _FailoverClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def post(self, url: str, json: dict, headers: dict | None = None):
+            failover_urls.append(url)
+            if "gemini-3.8-flash" in url:
+                return _FakeResp(status_code=503)
+            return _FakeResp(status_code=200)
+
+    monkeypatch.setattr(llm_client.httpx, "Client", _FailoverClient)
+    out_failover = llm_client._call_gemini("dummy-key", "sys", "usr")
+    assert "next Tuesday" in out_failover
+    assert "gemini-3.8-flash" in failover_urls[0]
+    assert "gemini-3.6-flash" in failover_urls[1]
     config.get_settings.cache_clear()
 
 
