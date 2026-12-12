@@ -1,7 +1,17 @@
-from datetime import datetime
-from typing import Literal
+from datetime import datetime, timezone
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field
+
+
+def _ensure_utc(value: datetime) -> datetime:
+    # SQLite drops tzinfo on stored DateTime columns; attach UTC before JSON serialization.
+    if value.tzinfo is None:
+        return value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
+
+
+UTCDatetime = Annotated[datetime, AfterValidator(_ensure_utc)]
 
 
 class TagOut(BaseModel):
@@ -51,7 +61,7 @@ class AnnotationOut(BaseModel):
     kind: str
     author_name: str
     content: str
-    created_at: datetime
+    created_at: UTCDatetime
 
 
 class SegmentHighlightUpdate(BaseModel):
@@ -121,7 +131,7 @@ class ActionItemOut(BaseModel):
     priority: str
     is_completed: bool
     source_timestamp_seconds: float | None = None
-    created_at: datetime
+    created_at: UTCDatetime
 
 
 class CitationOut(BaseModel):
@@ -144,7 +154,7 @@ class AskFredMessageOut(BaseModel):
     role: str
     content: str
     citations: list[CitationOut] = Field(default_factory=list)
-    created_at: datetime
+    created_at: UTCDatetime
 
 
 class MeetingCreate(BaseModel):
@@ -176,14 +186,14 @@ class MeetingListItemOut(BaseModel):
 
     id: str
     title: str
-    meeting_date: datetime
+    meeting_date: UTCDatetime
     duration_seconds: int
     channel: str
     source_type: str
     summary_overview: str
     sentiment: str
-    created_at: datetime
-    updated_at: datetime
+    created_at: UTCDatetime
+    updated_at: UTCDatetime
     participants: list[ParticipantOut] = Field(default_factory=list)
     tags: list[TagOut] = Field(default_factory=list)
     speaker_count: int = 0
@@ -204,7 +214,7 @@ class SearchSegmentMatchOut(BaseModel):
     segment_id: str
     meeting_id: str
     meeting_title: str
-    meeting_date: datetime
+    meeting_date: UTCDatetime
     speaker_name: str
     start_time_seconds: float
     end_time_seconds: float

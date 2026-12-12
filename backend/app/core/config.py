@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./fireflies.db"
     cors_origins: str = "http://localhost:3000"
     gemini_api_key: str = ""
+    gemini_model: str = "gemini-3.8-flash"
     openai_api_key: str = ""
     app_title: str = "Fireflies.ai Clone API"
     app_version: str = "1.0.0"

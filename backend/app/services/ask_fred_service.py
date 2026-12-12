@@ -8,11 +8,13 @@ from app.services.llm_client import call_llm_structured
 from app.services.transcript_parser import format_timestamp
 
 _STOPWORDS = {
-    "a", "about", "an", "and", "are", "as", "at", "be", "by", "can", "could", "did", "do", "does",
-    "for", "from", "had", "has", "have", "how", "i", "in", "is", "it", "me", "my", "of",
-    "on", "or", "our", "say", "said", "should", "tell", "that", "the", "their", "them",
-    "there", "these", "they", "this", "to", "us", "was", "we", "were", "what", "when",
-    "where", "which", "who", "why", "will", "with", "would", "you", "your",
+    "a", "about", "an", "and", "anything", "are", "as", "at", "be", "by", "can", "cause", "caused",
+    "could", "did", "do", "does", "doing", "everything", "explain", "find", "for", "from", "get",
+    "give", "going", "had", "happen", "happened", "has", "have", "how", "i", "in", "is", "it",
+    "list", "me", "mention", "mentioned", "my", "need", "needed", "of", "on", "or", "our", "say",
+    "said", "should", "show", "talk", "talked", "tell", "that", "the", "their", "them", "there",
+    "these", "they", "this", "to", "us", "was", "we", "were", "what", "when", "where", "which",
+    "who", "why", "will", "with", "would", "you", "your",
 }
 
 _INTENT_META_TOKENS = {
@@ -38,12 +40,35 @@ class _LLMAskFredPayload(BaseModel):
     citations: list[_LLMCitation] = Field(default_factory=list)
 
 
+def _stem(token: str) -> str:
+    if len(token) > 5 and token.endswith("ing"):
+        base = token[:-3]
+        if len(base) >= 3 and base[-1] == base[-2] and base[-1] in {"b", "g", "m", "n", "p", "r", "t"}:
+            base = base[:-1]
+        return base
+    if len(token) > 4 and token.endswith("ed"):
+        return token[:-2]
+    if len(token) > 4 and token.endswith("es"):
+        return token[:-2]
+    if len(token) > 3 and token.endswith("s"):
+        return token[:-1]
+    return token
+
+
+def _tokenize_with_originals(text: str) -> dict[str, str]:
+    # Maps stemmed token -> original lowercased word so user-facing messages never show clipped stems.
+    mapping: dict[str, str] = {}
+    for token in re.findall(r"[a-z0-9]{2,}", text.lower()):
+        if token in _STOPWORDS:
+            continue
+        stemmed = _stem(token)
+        if stemmed not in _STOPWORDS and stemmed not in mapping:
+            mapping[stemmed] = token
+    return mapping
+
+
 def _tokenize(text: str) -> set[str]:
-    return {
-        token
-        for token in re.findall(r"[a-z0-9]{2,}", text.lower())
-        if token not in _STOPWORDS
-    }
+    return set(_tokenize_with_originals(text).keys())
 
 
 def _build_citation(seg: TranscriptSegment) -> dict[str, Any]:
@@ -146,9 +171,37 @@ def _answer_deterministic(meeting: Meeting, question: str) -> tuple[str, list[di
         )
 
     q_lower = question.lower()
-
     if any(term in q_lower for term in ("follow-up email", "follow up email", "draft email", "write an email", "recap email")):
         return _answer_follow_up_email(meeting, segments)
+
+    q_token_map = _tokenize_with_originals(question)
+    q_tokens = set(q_token_map.keys())
+    topic_tokens = q_tokens - _INTENT_META_TOKENS
+    transcript_vocab: set[str] = set()
+    for seg in segments:
+        transcript_vocab |= _tokenize(seg.text) | _tokenize(seg.speaker_name)
+    missing_tokens = topic_tokens - transcript_vocab
+
+    if topic_tokens and missing_tokens:
+        # When a specific topic qualifier (e.g. "salary" in "salary budget") never appears,
+        # state that it wasn't discussed rather than returning loosely matching lines.
+        ranked_partial = _score_segments(question, segments)
+        partial_segs = [seg for score, seg in ranked_partial if score > 0][:1]
+        missing_words = [
+            q_token_map[tok] for tok in q_token_map if tok in missing_tokens
+        ]
+        missing_label = ", ".join(missing_words)
+        if not partial_segs:
+            return (
+                f"This wasn't discussed in **{meeting.title}** (no mention of *{missing_label}* in the transcript).",
+                [],
+            )
+        partial_ref = f"[{format_timestamp(partial_segs[0].start_time_seconds)}]"
+        return (
+            f"This wasn't discussed in **{meeting.title}** — *{missing_label}* is not mentioned in the transcript "
+            f"(the closest related line is at {partial_ref}: \"{partial_segs[0].text.strip()}\").",
+            [],
+        )
 
     if any(term in q_lower for term in ("decision", "decided", "agreed", "approved", "concluded")):
         ranked = _score_segments(question, segments, _DECISION_CUES)
@@ -213,23 +266,40 @@ def _answer_deterministic(meeting: Meeting, question: str) -> tuple[str, list[di
         return "Here are the relevant follow-ups mentioned in the transcript:\n\n" + "\n".join(lines), citations
 
     # General semantic/token-overlap Q&A
-    ranked = _score_segments(question, segments)
-    selected = [seg for score, seg in ranked if score > 0][:4]
-    if not selected:
-        selected = segments[:2]
-        lead = (
-            f"I didn't find an exact keyword match for that in **{meeting.title}**, "
-            "but here is the closest context from the opening discussion:"
+    effective_tokens = topic_tokens if topic_tokens else q_tokens
+    if not effective_tokens:
+        return (
+            f"This wasn't discussed in **{meeting.title}**.",
+            [],
         )
-    else:
-        lead = f"Based on the transcript for **{meeting.title}**, here is what was discussed:"
 
-    citations = [_build_citation(seg) for seg in selected]
-    bullets = "\n".join(
-        f"- **{seg.speaker_name}** [{format_timestamp(seg.start_time_seconds)}]: {seg.text.strip()}"
-        for seg in selected
+    when_cues = (
+        "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+        "today", "tomorrow", "next week", "october", "november", "december", "move", "date",
     )
-    return f"{lead}\n\n{bullets}", citations
+    active_cues = when_cues if any(w in q_lower for w in ("when", "date", "deadline", "day", "time")) else ()
+    ranked = _score_segments(question, segments, active_cues)
+    selected = [seg for score, seg in ranked if score > 0][:3]
+    if not selected:
+        return (
+            f"This wasn't discussed in **{meeting.title}**.",
+            [],
+        )
+
+    top_seg = selected[0]
+    top_ts = format_timestamp(top_seg.start_time_seconds)
+    citations = [_build_citation(seg) for seg in selected]
+    if len(selected) == 1:
+        return f"**{top_seg.speaker_name}** [{top_ts}]: {top_seg.text.strip()}", citations
+
+    follow_ups = "\n".join(
+        f"- **{seg.speaker_name}** [{format_timestamp(seg.start_time_seconds)}]: {seg.text.strip()}"
+        for seg in selected[1:]
+    )
+    return (
+        f"**{top_seg.speaker_name}** [{top_ts}]: {top_seg.text.strip()}\n\nRelated context:\n{follow_ups}",
+        citations,
+    )
 
 
 def generate_ask_fred_reply(meeting: Meeting, question: str) -> tuple[str, list[dict[str, Any]]]:
@@ -239,13 +309,18 @@ def generate_ask_fred_reply(meeting: Meeting, question: str) -> tuple[str, list[
         return _answer_deterministic(meeting, question)
 
     transcript_context = "\n".join(
-        f"[{format_timestamp(s.start_time_seconds)}] {s.speaker_name}: {s.text}"
+        f"[{format_timestamp(s.start_time_seconds)}] ({round(s.start_time_seconds, 1)}s) {s.speaker_name}: {s.text}"
         for s in segments[:120]
     )
     system_prompt = (
-        "You are AskFred, an AI meeting assistant. Answer the user's question strictly using the provided "
-        "meeting transcript. Cite timestamps in [MM:SS] format inside your answer and return JSON with "
-        "'answer' and 'citations' (each with timestamp_seconds, speaker_name, excerpt)."
+        "You are AskFred, a precise meeting assistant. Answer the user's question directly and concisely "
+        "in 1-2 sentences using ONLY the provided meeting transcript. Give a direct natural-language answer "
+        "with inline [MM:SS] citations (for example: 'The launch is next Tuesday [00:29].') instead of listing "
+        "loosely matching transcript lines. If the meeting transcript does not cover or answer the question "
+        "(for example asking about a salary budget when only launch ads budget was discussed), clearly state "
+        "that it was not discussed in the meeting and return an empty citations array. "
+        "Return strict JSON matching: "
+        '{"answer": string, "citations": [{"timestamp_seconds": number, "speaker_name": string, "excerpt": string}]}.'
     )
     user_prompt = (
         f"Meeting: {meeting.title}\n"

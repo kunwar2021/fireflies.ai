@@ -464,3 +464,99 @@ def test_llm_mode_clamping_and_fallback(client: TestClient, monkeypatch: pytest.
     assert ask_resp.status_code == 200
     assert "Bob" in ask_resp.json()["content"]
     config.get_settings.cache_clear()
+
+
+def test_ask_fred_unmentioned_topic_and_launch_date(client: TestClient) -> None:
+    transcript = "\n".join([
+        "[00:00] Elena Lin: Let's get started. The goal today is to lock the launch plan for the mobile app.",
+        "[00:21] Samir Patel: One crashes the app on older phones, so it has to be fixed before launch.",
+        "[00:29] Elena Lin: Then we move the launch to next Tuesday. Is everyone fine with that?",
+        "[00:55] Elena Lin: What about the budget for launch ads?",
+        "[01:01] Priya Nair: We have approval for the social campaign, but not for video ads.",
+    ])
+    resp = client.post(
+        "/api/meetings",
+        json={"title": "Mobile Launch Sync", "transcript_text": transcript},
+    )
+    assert resp.status_code == 201
+    mid = resp.json()["id"]
+
+    launch_q = client.post(f"/api/meetings/{mid}/ask", json={"question": "When is the launch?"})
+    assert launch_q.status_code == 200
+    launch_data = launch_q.json()
+    assert "next Tuesday" in launch_data["content"]
+    assert launch_data["citations"][0]["timestamp_label"] == "00:29"
+
+    salary_q = client.post(f"/api/meetings/{mid}/ask", json={"question": "What is the salary budget?"})
+    assert salary_q.status_code == 200
+    salary_data = salary_q.json()
+    assert "wasn't discussed" in salary_data["content"].lower()
+    assert salary_data["citations"] == []
+
+    k8s_q = client.post(f"/api/meetings/{mid}/ask", json={"question": "What is the Kubernetes cluster size?"})
+    assert k8s_q.status_code == 200
+    k8s_data = k8s_q.json()
+    assert "kubernetes" in k8s_data["content"].lower()
+    assert "kubernet " not in k8s_data["content"].lower()
+    assert k8s_data["citations"] == []
+
+
+def test_utc_datetimes_and_gemini_model_setting(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.services import llm_client
+
+    created = client.post(
+        "/api/meetings",
+        json={
+            "title": "UTC Timestamp Check",
+            "transcript_text": "[00:00] Elena Lin: Testing UTC serialization.",
+        },
+    )
+    assert created.status_code == 201
+    payload = created.json()
+    for field in ("meeting_date", "created_at", "updated_at"):
+        assert payload[field].endswith("Z") or payload[field].endswith("+00:00")
+
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-3.8-flash")
+    config.get_settings.cache_clear()
+    assert config.get_settings().gemini_model == "gemini-3.8-flash"
+
+    captured_urls: list[str] = []
+
+    class _FakeResp:
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> dict:
+            return {
+                "candidates": [
+                    {
+                        "content": {
+                            "parts": [
+                                {
+                                    "text": '{"answer": "The launch is next Tuesday [00:29].", "citations": [{"timestamp_seconds": 29, "speaker_name": "Elena Lin", "excerpt": "Then we move the launch to next Tuesday."}]}'
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+
+    class _FakeClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def post(self, url: str, json: dict):
+            captured_urls.append(url)
+            return _FakeResp()
+
+    monkeypatch.setattr(llm_client.httpx, "Client", _FakeClient)
+    out = llm_client._call_gemini("dummy-key", "sys", "usr")
+    assert "next Tuesday" in out
+    assert "models/gemini-3.8-flash:generateContent" in captured_urls[0]
+    config.get_settings.cache_clear()
