@@ -8,6 +8,19 @@ A full-stack meeting assistant web app inspired by **Fireflies.ai**, built with 
 
 ---
 
+## Screenshots
+
+### Home Workspace & AskFred Prompt Bar
+![Home Workspace](docs/screenshots/home-workspace.png)
+
+### Meetings Library & Filters
+![Meetings Library](docs/screenshots/meetings-library.png)
+
+### Meeting Detail Notepad (Summary, Transcript, AskFred & Waveform Player)
+![Meeting Detail View](docs/screenshots/meeting-detail.png)
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |
