@@ -1,0 +1,35 @@
+{
+  "title": "Sprint 14 Engineering Retrospective",
+  "segments": [
+    {
+      "speaker": "Liam O'Connor",
+      "start_time_seconds": 0,
+      "end_time_seconds": 36,
+      "text": "Let's kick off Sprint 14 retro. What went well this cycle and what slowed us down?"
+    },
+    {
+      "speaker": "Sophia Patel",
+      "start_time_seconds": 36,
+      "end_time_seconds": 84,
+      "text": "Splitting the transcript virtualizer into its own hook cut render time in half and eliminated scroll jank on long meetings."
+    },
+    {
+      "speaker": "Noah Brooks",
+      "start_time_seconds": 84,
+      "end_time_seconds": 138,
+      "text": "A pain point was flaky CI caching on SQLite temp databases when tests ran in parallel. We fixed it with isolated temp paths per fixture."
+    },
+    {
+      "speaker": "David Kim",
+      "start_time_seconds": 138,
+      "end_time_seconds": 182,
+      "text": "For next sprint, I'll document our API schema conventions and add a pre-push typecheck script before Friday."
+    },
+    {
+      "speaker": "Liam O'Connor",
+      "start_time_seconds": 182,
+      "end_time_seconds": 220,
+      "text": "Great takeaway. I'll create the CI optimization ticket and assign it for Sprint 15 planning."
+    }
+  ]
+}

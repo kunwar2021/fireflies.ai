@@ -1,0 +1,6 @@
+[00:00] Maya Chen: Thanks for hopping on the mobile release sync. Today let's confirm our iOS build readiness and push notification latency metrics.
+[00:34] Liam O'Connor: Push delivery p95 dropped to 1.4 seconds after moving worker queues to dedicated threads. Crash-free sessions are sitting at 99.7%.
+[01:12] Priya Nair: That's awesome news. One blocker from QA: dark mode contrast on the action item checkbox needs a small tweak before App Store screenshots.
+[01:48] David Kim: I'll update the checkbox border token and push a TestFlight build by Thursday afternoon.
+[02:22] Maya Chen: Perfect. Also, can you share the beta release checklist with support by Friday so they're ready for customer tickets?
+[02:56] Liam O'Connor: Will do. I'll send the checklist to support by Friday noon and schedule the staged rollout for Monday morning.
