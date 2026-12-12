@@ -41,10 +41,10 @@ export default function SettingsPage() {
 
         <form
           onSubmit={handleSaveProfile}
-          className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131620] p-6 space-y-4"
+          className="rounded-2xl border border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#1A1138] p-6 space-y-4"
         >
           <div className="flex items-center gap-2 text-[15px] font-semibold text-slate-900 dark:text-slate-100">
-            <User className="w-4 h-4 text-[#7C3AED]" />
+            <User className="w-4 h-4 text-[#7A5AF8]" />
             <span>Profile</span>
           </div>
 
@@ -61,7 +61,7 @@ export default function SettingsPage() {
                 type="text"
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
-                className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0E14] text-[13.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7C3AED]"
+                className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] text-[13.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7A5AF8]"
               />
             </div>
 
@@ -77,7 +77,7 @@ export default function SettingsPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0E14] text-[13.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7C3AED]"
+                className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] text-[13.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7A5AF8]"
               />
             </div>
           </div>
@@ -85,14 +85,14 @@ export default function SettingsPage() {
           <div className="flex justify-end">
             <button
               type="submit"
-              className="h-9 px-4 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-[13px] font-medium transition-colors"
+              className="h-9 px-4 rounded-xl bg-[#7A5AF8] hover:bg-[#6938EF] text-white text-[13px] font-medium transition-colors"
             >
               Save Profile
             </button>
           </div>
         </form>
 
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131620] p-6 space-y-4">
+        <section className="rounded-2xl border border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#1A1138] p-6 space-y-4">
           <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
             Appearance &amp; Playback
           </h2>
@@ -104,7 +104,7 @@ export default function SettingsPage() {
               className={cn(
                 "p-4 rounded-xl border text-left flex items-center gap-3 transition-all",
                 theme === "light"
-                  ? "border-[#7C3AED] bg-[#EDE9FE]/50 text-slate-900"
+                  ? "border-[#7A5AF8] bg-[#EDE9FE]/50 text-slate-900"
                   : "border-slate-200 dark:border-slate-700 hover:border-slate-300"
               )}
             >
@@ -123,7 +123,7 @@ export default function SettingsPage() {
               className={cn(
                 "p-4 rounded-xl border text-left flex items-center gap-3 transition-all",
                 theme === "dark"
-                  ? "border-[#7C3AED] bg-[#7C3AED]/20 text-white"
+                  ? "border-[#7A5AF8] bg-[#7A5AF8]/20 text-white"
                   : "border-slate-200 dark:border-slate-700 hover:border-slate-300"
               )}
             >
@@ -155,7 +155,7 @@ export default function SettingsPage() {
                     className={cn(
                       "h-8 px-3.5 rounded-full border text-[12.5px] font-medium tabular-nums transition-colors",
                       active
-                        ? "border-[#7C3AED] bg-[#EDE9FE] dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#DDD6FE]"
+                        ? "border-[#7A5AF8] bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#6938EF] dark:text-[#DDD6FE]"
                         : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
                     )}
                   >
@@ -167,14 +167,14 @@ export default function SettingsPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131620] p-6 space-y-3">
+        <section className="rounded-2xl border border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#1A1138] p-6 space-y-3">
           <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
             Upcoming Workspace Features
           </h2>
           <div className="divide-y divide-slate-100 dark:divide-slate-800">
             <div className="py-3 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <Share2 className="w-4.5 h-4.5 text-[#7C3AED]" />
+                <Share2 className="w-4.5 h-4.5 text-[#7A5AF8]" />
                 <div>
                   <div className="text-[13.5px] font-medium text-slate-900 dark:text-slate-100">
                     Team Sharing &amp; Permissions
@@ -191,7 +191,7 @@ export default function SettingsPage() {
 
             <div className="py-3 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <AudioLines className="w-4.5 h-4.5 text-[#7C3AED]" />
+                <AudioLines className="w-4.5 h-4.5 text-[#7A5AF8]" />
                 <div>
                   <div className="text-[13.5px] font-medium text-slate-900 dark:text-slate-100">
                     Real-Time Speech-to-Text

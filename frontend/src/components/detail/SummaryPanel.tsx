@@ -126,8 +126,8 @@ export function SummaryPanel({
     SENTIMENT_STYLES[meeting.sentiment.toLowerCase()] || SENTIMENT_STYLES.neutral;
 
   return (
-    <section className="bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-800 rounded-xl flex flex-col min-h-0 overflow-hidden h-full">
-      <div className="flex items-center gap-1.5 px-3.5 pt-3 pb-2.5 border-b border-slate-200 dark:border-slate-800 shrink-0 overflow-x-auto no-print">
+    <section className="bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-[#2E2356] rounded-xl flex flex-col min-h-0 overflow-hidden h-full">
+      <div className="flex items-center gap-1.5 px-3.5 pt-3 pb-2.5 border-b border-slate-200 dark:border-[#2E2356] shrink-0 overflow-x-auto no-print">
         {(
           [
             { id: "summary", label: "AI Summary" },
@@ -145,7 +145,7 @@ export function SummaryPanel({
               className={cn(
                 "h-7 px-2.5 rounded-lg text-[12px] font-medium whitespace-nowrap shrink-0 transition-colors",
                 active
-                  ? "bg-[#EDE9FE] dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#DDD6FE] font-semibold"
+                  ? "bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#6938EF] dark:text-[#DDD6FE] font-semibold"
                   : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
               )}
             >
@@ -180,7 +180,7 @@ export function SummaryPanel({
             <ul className="space-y-2 text-[13px] text-slate-800 dark:text-slate-200">
               {meeting.summary_bullets.map((bullet, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#7C3AED] mt-1.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#7A5AF8] mt-1.5 shrink-0" />
                   <span className="leading-relaxed">{bullet}</span>
                 </li>
               ))}
@@ -190,7 +190,7 @@ export function SummaryPanel({
 
         <div
           ref={chaptersRef}
-          className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5"
+          className="pt-4 border-t border-slate-200 dark:border-[#2E2356] space-y-2.5"
         >
           <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
             Key Topics &amp; Chapters
@@ -211,8 +211,8 @@ export function SummaryPanel({
                     className={cn(
                       "w-full text-left px-3 py-2.5 rounded-xl border transition-colors flex flex-col gap-1",
                       isActive
-                        ? "bg-[#EDE9FE]/60 dark:bg-[#7C3AED]/20 border-[#7C3AED]/40"
-                        : "bg-slate-50/70 dark:bg-[#0B0E14] border-slate-200 dark:border-slate-800 hover:bg-[#EDE9FE]/40 dark:hover:bg-[#7C3AED]/10"
+                        ? "bg-[#EDE9FE]/60 dark:bg-[#7A5AF8]/20 border-[#7A5AF8]/40"
+                        : "bg-slate-50/70 dark:bg-[#100730] border-slate-200 dark:border-[#2E2356] hover:bg-[#EDE9FE]/40 dark:hover:bg-[#7A5AF8]/10"
                     )}
                   >
                     <div className="flex items-center justify-between gap-2 w-full">
@@ -220,7 +220,7 @@ export function SummaryPanel({
                         className={cn(
                           "text-[13px] font-medium",
                           isActive
-                            ? "text-[#6D28D9] dark:text-[#DDD6FE] font-semibold"
+                            ? "text-[#6938EF] dark:text-[#DDD6FE] font-semibold"
                             : "text-slate-900 dark:text-slate-100"
                         )}
                       >
@@ -230,8 +230,8 @@ export function SummaryPanel({
                         className={cn(
                           "h-5 px-2 rounded-full text-[11px] font-medium tabular-nums inline-flex items-center shrink-0",
                           isActive
-                            ? "bg-[#7C3AED] text-white"
-                            : "bg-[#EDE9FE] dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#DDD6FE]"
+                            ? "bg-[#7A5AF8] text-white"
+                            : "bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#6938EF] dark:text-[#DDD6FE]"
                         )}
                       >
                         {formatTimestamp(chapter.start_time_seconds)}
@@ -251,7 +251,7 @@ export function SummaryPanel({
 
         <div
           ref={actionsRef}
-          className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3"
+          className="pt-4 border-t border-slate-200 dark:border-[#2E2356] space-y-3"
         >
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
@@ -271,8 +271,8 @@ export function SummaryPanel({
                   className={cn(
                     "p-2.5 rounded-xl border transition-colors",
                     item.is_completed
-                      ? "border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0B0E14]/60"
-                      : "border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0E14]"
+                      ? "border-slate-200 dark:border-[#2E2356] bg-slate-50/70 dark:bg-[#100730]/60"
+                      : "border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#100730]"
                   )}
                 >
                   {isEditing ? (
@@ -281,7 +281,7 @@ export function SummaryPanel({
                         type="text"
                         value={editDesc}
                         onChange={(e) => setEditDesc(e.target.value)}
-                        className="w-full h-8 px-2.5 rounded-lg border border-[#7C3AED] bg-white dark:bg-[#131620] text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none"
+                        className="w-full h-8 px-2.5 rounded-lg border border-[#7A5AF8] bg-white dark:bg-[#1A1138] text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none"
                       />
                       <div className="flex items-center gap-2 flex-wrap">
                         <input
@@ -289,14 +289,14 @@ export function SummaryPanel({
                           value={editAssignee}
                           onChange={(e) => setEditAssignee(e.target.value)}
                           placeholder="Assignee"
-                          className="flex-1 min-w-[90px] h-7 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131620] text-[12px] text-slate-900 dark:text-slate-100 focus:outline-none"
+                          className="flex-1 min-w-[90px] h-7 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1A1138] text-[12px] text-slate-900 dark:text-slate-100 focus:outline-none"
                         />
                         <select
                           value={editPriority}
                           onChange={(e) =>
                             setEditPriority(e.target.value as Priority)
                           }
-                          className="h-7 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131620] text-[12px] text-slate-700 dark:text-slate-200"
+                          className="h-7 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1A1138] text-[12px] text-slate-700 dark:text-slate-200"
                         >
                           <option value="low">Low</option>
                           <option value="medium">Medium</option>
@@ -306,7 +306,7 @@ export function SummaryPanel({
                           type="button"
                           onClick={() => void saveEdit(item.id)}
                           aria-label="Save action item"
-                          className="h-7 px-2 rounded-lg bg-[#7C3AED] text-white text-[12px] inline-flex items-center gap-1"
+                          className="h-7 px-2 rounded-lg bg-[#7A5AF8] text-white text-[12px] inline-flex items-center gap-1"
                         >
                           <Check className="w-3.5 h-3.5" />
                         </button>
@@ -331,7 +331,7 @@ export function SummaryPanel({
                           })
                         }
                         aria-label={`Toggle ${item.description}`}
-                        className="mt-0.5 w-4 h-4 rounded border-slate-300 dark:border-slate-600 accent-[#7C3AED] cursor-pointer shrink-0"
+                        className="mt-0.5 w-4 h-4 rounded border-slate-300 dark:border-slate-600 accent-[#7A5AF8] cursor-pointer shrink-0"
                       />
                       <div className="flex-1 min-w-0">
                         <p
@@ -370,7 +370,7 @@ export function SummaryPanel({
                               onClick={() =>
                                 onSeek(item.source_timestamp_seconds ?? 0)
                               }
-                              className="h-5 px-2 rounded-full bg-[#EDE9FE] dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#DDD6FE] hover:bg-[#7C3AED] hover:text-white text-[11px] font-medium tabular-nums inline-flex items-center transition-colors"
+                              className="h-5 px-2 rounded-full bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#6938EF] dark:text-[#DDD6FE] hover:bg-[#7A5AF8] hover:text-white text-[11px] font-medium tabular-nums inline-flex items-center transition-colors"
                             >
                               {formatTimestamp(item.source_timestamp_seconds)}
                             </button>
@@ -409,13 +409,13 @@ export function SummaryPanel({
                 value={newDesc}
                 onChange={(e) => setNewDesc(e.target.value)}
                 placeholder="+ Add action item"
-                className="flex-1 h-8 px-3 bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7C3AED]"
+                className="flex-1 h-8 px-3 bg-white dark:bg-[#100730] border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7A5AF8]"
               />
               <button
                 type="submit"
                 disabled={!newDesc.trim() || addingItem}
                 aria-label="Add action item"
-                className="h-8 px-2.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] disabled:opacity-40 text-white text-[12px] font-medium inline-flex items-center gap-1"
+                className="h-8 px-2.5 rounded-xl bg-[#7A5AF8] hover:bg-[#6938EF] disabled:opacity-40 text-white text-[12px] font-medium inline-flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add
@@ -428,12 +428,12 @@ export function SummaryPanel({
                   value={newAssignee}
                   onChange={(e) => setNewAssignee(e.target.value)}
                   placeholder="Assignee (optional)"
-                  className="flex-1 h-7 px-2.5 bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 rounded-lg text-[12px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7C3AED]"
+                  className="flex-1 h-7 px-2.5 bg-white dark:bg-[#100730] border border-slate-200 dark:border-slate-700 rounded-lg text-[12px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7A5AF8]"
                 />
                 <select
                   value={newPriority}
                   onChange={(e) => setNewPriority(e.target.value as Priority)}
-                  className="h-7 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0E14] text-[12px] text-slate-700 dark:text-slate-200"
+                  className="h-7 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] text-[12px] text-slate-700 dark:text-slate-200"
                 >
                   <option value="low">Low priority</option>
                   <option value="medium">Medium priority</option>
@@ -446,7 +446,7 @@ export function SummaryPanel({
 
         <div
           ref={speakersRef}
-          className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3"
+          className="pt-4 border-t border-slate-200 dark:border-[#2E2356] space-y-3"
         >
           <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
             Speaker Talk-Time

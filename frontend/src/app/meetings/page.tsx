@@ -173,7 +173,7 @@ function MeetingsLibraryContent() {
 
           <div
             role="tablist"
-            className="flex items-center gap-1 bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-800 p-1 rounded-xl w-fit"
+            className="flex items-center gap-1 bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-[#2E2356] p-1 rounded-xl w-fit"
           >
             {CHANNELS.map((ch) => {
               const active = channel === ch;
@@ -187,7 +187,7 @@ function MeetingsLibraryContent() {
                   className={cn(
                     "px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors whitespace-nowrap",
                     active
-                      ? "bg-[#EDE9FE] dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#DDD6FE] font-semibold"
+                      ? "bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#6938EF] dark:text-[#DDD6FE] font-semibold"
                       : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
                   )}
                 >
@@ -208,11 +208,11 @@ function MeetingsLibraryContent() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Filter by title or transcript..."
-                  className="h-8 w-56 pl-8 pr-3 bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7C3AED]"
+                  className="h-8 w-56 pl-8 pr-3 bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7A5AF8]"
                 />
               </div>
 
-              <label className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-700 rounded-xl text-[12px] font-medium text-slate-700 dark:text-slate-200">
+              <label className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-slate-700 rounded-xl text-[12px] font-medium text-slate-700 dark:text-slate-200">
                 <Calendar className="w-3.5 h-3.5 text-slate-400" />
                 <select
                   aria-label="Filter by date"
@@ -220,19 +220,19 @@ function MeetingsLibraryContent() {
                   onChange={(e) => setDatePreset(e.target.value as DatePreset)}
                   className="bg-transparent focus:outline-none cursor-pointer"
                 >
-                  <option value="all" className="dark:bg-[#131620]">
+                  <option value="all" className="dark:bg-[#1A1138]">
                     Date: All time
                   </option>
-                  <option value="7d" className="dark:bg-[#131620]">
+                  <option value="7d" className="dark:bg-[#1A1138]">
                     Last 7 days
                   </option>
-                  <option value="30d" className="dark:bg-[#131620]">
+                  <option value="30d" className="dark:bg-[#1A1138]">
                     Last 30 days
                   </option>
                 </select>
               </label>
 
-              <label className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-700 rounded-xl text-[12px] font-medium text-slate-700 dark:text-slate-200">
+              <label className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-slate-700 rounded-xl text-[12px] font-medium text-slate-700 dark:text-slate-200">
                 <Users className="w-3.5 h-3.5 text-slate-400" />
                 <select
                   aria-label="Filter by participant"
@@ -240,14 +240,14 @@ function MeetingsLibraryContent() {
                   onChange={(e) => setParticipantFilter(e.target.value)}
                   className="bg-transparent focus:outline-none cursor-pointer max-w-[140px]"
                 >
-                  <option value="" className="dark:bg-[#131620]">
+                  <option value="" className="dark:bg-[#1A1138]">
                     All participants
                   </option>
                   {participantOptions.map((name) => (
                     <option
                       key={name}
                       value={name}
-                      className="dark:bg-[#131620]"
+                      className="dark:bg-[#1A1138]"
                     >
                       {name}
                     </option>
@@ -256,7 +256,7 @@ function MeetingsLibraryContent() {
               </label>
             </div>
 
-            <label className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-700 rounded-xl text-[12px] font-medium text-slate-700 dark:text-slate-200">
+            <label className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-slate-700 rounded-xl text-[12px] font-medium text-slate-700 dark:text-slate-200">
               <SlidersHorizontal className="w-3.5 h-3.5 text-slate-400" />
               <select
                 aria-label="Sort meetings"
@@ -264,13 +264,13 @@ function MeetingsLibraryContent() {
                 onChange={(e) => setSort(e.target.value as MeetingSort)}
                 className="bg-transparent focus:outline-none cursor-pointer"
               >
-                <option value="recent" className="dark:bg-[#131620]">
+                <option value="recent" className="dark:bg-[#1A1138]">
                   Sort: Most Recent
                 </option>
-                <option value="oldest" className="dark:bg-[#131620]">
+                <option value="oldest" className="dark:bg-[#1A1138]">
                   Sort: Oldest First
                 </option>
-                <option value="duration" className="dark:bg-[#131620]">
+                <option value="duration" className="dark:bg-[#1A1138]">
                   Sort: Longest Duration
                 </option>
               </select>
@@ -284,8 +284,8 @@ function MeetingsLibraryContent() {
               className={cn(
                 "h-7 px-3 rounded-full border text-[12px] font-medium transition-colors",
                 activeTag === "All"
-                  ? "bg-[#EDE9FE] dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#DDD6FE] border-[#7C3AED]/40"
-                  : "bg-white dark:bg-[#131620] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
+                  ? "bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#6938EF] dark:text-[#DDD6FE] border-[#7A5AF8]/40"
+                  : "bg-white dark:bg-[#1A1138] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
               )}
             >
               All Topics
@@ -300,8 +300,8 @@ function MeetingsLibraryContent() {
                   className={cn(
                     "h-7 px-3 rounded-full border text-[12px] font-medium transition-colors inline-flex items-center gap-1.5",
                     selected
-                      ? "bg-[#EDE9FE] dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#DDD6FE] border-[#7C3AED]/40"
-                      : "bg-white dark:bg-[#131620] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
+                      ? "bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#6938EF] dark:text-[#DDD6FE] border-[#7A5AF8]/40"
+                      : "bg-white dark:bg-[#1A1138] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
                   )}
                 >
                   <span>{tag.name}</span>
@@ -319,12 +319,12 @@ function MeetingsLibraryContent() {
             {[0, 1, 2, 3].map((idx) => (
               <div
                 key={idx}
-                className="h-20 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131620] animate-pulse"
+                className="h-20 rounded-xl border border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#1A1138] animate-pulse"
               />
             ))}
           </div>
         ) : meetings.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131620] p-12 text-center space-y-3">
+          <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-[#1A1138] p-12 text-center space-y-3">
             <p className="text-[15px] font-medium text-slate-800 dark:text-slate-200">
               No meetings match your filters
             </p>
@@ -348,7 +348,7 @@ function MeetingsLibraryContent() {
               <button
                 type="button"
                 onClick={openCreate}
-                className="h-9 px-4 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-[13px] font-medium inline-flex items-center gap-1.5"
+                className="h-9 px-4 rounded-xl bg-[#7A5AF8] hover:bg-[#6938EF] text-white text-[13px] font-medium inline-flex items-center gap-1.5"
               >
                 <Plus className="w-4 h-4" />
                 New Meeting

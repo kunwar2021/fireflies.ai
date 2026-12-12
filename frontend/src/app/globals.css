@@ -8,7 +8,7 @@
   }
 
   body {
-    @apply bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B0E14] dark:text-[#F8FAFC] antialiased;
+    @apply bg-[#F7F8FC] text-[#0F172A] dark:bg-[#100730] dark:text-[#F8FAFC] antialiased;
   }
 }
 

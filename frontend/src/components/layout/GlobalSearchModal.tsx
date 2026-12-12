@@ -125,11 +125,11 @@ export function GlobalSearchModal() {
       onClick={closeSearch}
     >
       <div
-        className="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131620] shadow-2xl overflow-hidden flex flex-col max-h-[75vh]"
+        className="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1A1138] shadow-2xl overflow-hidden flex flex-col max-h-[75vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 h-14 border-b border-slate-200 dark:border-slate-800 shrink-0">
-          <Search className="w-4.5 h-4.5 text-[#7C3AED] shrink-0" />
+        <div className="flex items-center gap-3 px-4 h-14 border-b border-slate-200 dark:border-[#2E2356] shrink-0">
+          <Search className="w-4.5 h-4.5 text-[#7A5AF8] shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -139,7 +139,7 @@ export function GlobalSearchModal() {
             className="flex-1 bg-transparent text-[14px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
           />
           {loading && (
-            <Loader2 className="w-4 h-4 text-[#7C3AED] animate-spin shrink-0" />
+            <Loader2 className="w-4 h-4 text-[#7A5AF8] animate-spin shrink-0" />
           )}
           <button
             type="button"
@@ -163,7 +163,7 @@ export function GlobalSearchModal() {
                     key={hint}
                     type="button"
                     onClick={() => setQuery(hint)}
-                    className="px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[12px] text-slate-600 dark:text-slate-300 hover:border-[#7C3AED]/50 hover:text-[#7C3AED] transition-colors"
+                    className="px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[12px] text-slate-600 dark:text-slate-300 hover:border-[#7A5AF8]/50 hover:text-[#7A5AF8] transition-colors"
                   >
                     {hint}
                   </button>
@@ -195,10 +195,10 @@ export function GlobalSearchModal() {
                   key={meeting.id}
                   type="button"
                   onClick={() => navigateTo(`/meetings/${meeting.id}`)}
-                  className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#EDE9FE]/60 dark:hover:bg-[#7C3AED]/15 transition-colors flex items-center justify-between gap-3 group"
+                  className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#EDE9FE]/60 dark:hover:bg-[#7A5AF8]/15 transition-colors flex items-center justify-between gap-3 group"
                 >
                   <div className="min-w-0">
-                    <div className="text-[13.5px] font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#7C3AED] dark:group-hover:text-[#C4B5FD] truncate">
+                    <div className="text-[13.5px] font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#7A5AF8] dark:group-hover:text-[#C4B5FD] truncate">
                       <HighlightedText text={meeting.title} query={query} />
                     </div>
                     <div className="text-[12px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
@@ -228,13 +228,13 @@ export function GlobalSearchModal() {
                       `/meetings/${seg.meeting_id}?t=${Math.floor(seg.start_time_seconds)}`
                     )
                   }
-                  className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#EDE9FE]/60 dark:hover:bg-[#7C3AED]/15 transition-colors space-y-1 group"
+                  className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#EDE9FE]/60 dark:hover:bg-[#7A5AF8]/15 transition-colors space-y-1 group"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[12px] font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#7C3AED] dark:group-hover:text-[#C4B5FD] truncate">
+                    <span className="text-[12px] font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#7A5AF8] dark:group-hover:text-[#C4B5FD] truncate">
                       {seg.meeting_title}
                     </span>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EDE9FE] dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#DDD6FE] text-[11px] font-medium tabular-nums shrink-0">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#6938EF] dark:text-[#DDD6FE] text-[11px] font-medium tabular-nums shrink-0">
                       <Clock className="w-3 h-3" />
                       {formatTimestamp(seg.start_time_seconds)}
                     </span>
@@ -251,7 +251,7 @@ export function GlobalSearchModal() {
           )}
         </div>
 
-        <div className="px-4 py-2.5 bg-slate-50 dark:bg-[#0B0E14] border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
+        <div className="px-4 py-2.5 bg-slate-50 dark:bg-[#100730] border-t border-slate-200 dark:border-[#2E2356] flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
           <span>Click a transcript match to jump directly to its timestamp</span>
           <span>ESC to close</span>
         </div>

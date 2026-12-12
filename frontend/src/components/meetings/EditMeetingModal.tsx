@@ -118,10 +118,10 @@ export function EditMeetingModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131620] shadow-2xl overflow-hidden flex flex-col max-h-[88vh]"
+        className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1A1138] shadow-2xl overflow-hidden flex flex-col max-h-[88vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-[#2E2356] shrink-0">
           <h2
             id="edit-meeting-title"
             className="text-[16px] font-semibold text-slate-900 dark:text-slate-100"
@@ -158,7 +158,7 @@ export function EditMeetingModal({
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0E14] text-[13.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7C3AED]"
+                className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] text-[13.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7A5AF8]"
               />
             </div>
 
@@ -175,8 +175,8 @@ export function EditMeetingModal({
                     className={cn(
                       "h-7 px-3 rounded-full border text-[12px] font-medium transition-colors",
                       channel === ch
-                        ? "border-[#7C3AED] bg-[#EDE9FE] dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#DDD6FE]"
-                        : "border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0E14] text-slate-600 dark:text-slate-300"
+                        ? "border-[#7A5AF8] bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#6938EF] dark:text-[#DDD6FE]"
+                        : "border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] text-slate-600 dark:text-slate-300"
                     )}
                   >
                     {ch}
@@ -192,11 +192,11 @@ export function EditMeetingModal({
               >
                 Topic Tags
               </label>
-              <div className="min-h-9 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0E14] flex flex-wrap items-center gap-1.5">
+              <div className="min-h-9 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] flex flex-wrap items-center gap-1.5">
                 {tags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-[#EDE9FE] dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#DDD6FE] text-[12px] font-medium"
+                    className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#6938EF] dark:text-[#DDD6FE] text-[12px] font-medium"
                   >
                     <span>#{tag}</span>
                     <button
@@ -271,7 +271,7 @@ export function EditMeetingModal({
                     }
                   }}
                   placeholder="Participant name"
-                  className="flex-1 h-8 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0E14] text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7C3AED]"
+                  className="flex-1 h-8 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7A5AF8]"
                 />
                 <input
                   type="text"
@@ -284,12 +284,12 @@ export function EditMeetingModal({
                     }
                   }}
                   placeholder="Role (optional)"
-                  className="w-32 h-8 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0E14] text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7C3AED]"
+                  className="w-32 h-8 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7A5AF8]"
                 />
                 <button
                   type="button"
                   onClick={addParticipant}
-                  className="h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-[#7C3AED] text-slate-600 dark:text-slate-300 hover:text-[#7C3AED] flex items-center gap-1 text-[12px] font-medium"
+                  className="h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-[#7A5AF8] text-slate-600 dark:text-slate-300 hover:text-[#7A5AF8] flex items-center gap-1 text-[12px] font-medium"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add
@@ -298,18 +298,18 @@ export function EditMeetingModal({
             </div>
           </div>
 
-          <div className="px-6 py-4 bg-slate-50 dark:bg-[#0B0E14] border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2.5 shrink-0">
+          <div className="px-6 py-4 bg-slate-50 dark:bg-[#100730] border-t border-slate-200 dark:border-[#2E2356] flex items-center justify-end gap-2.5 shrink-0">
             <button
               type="button"
               onClick={onClose}
-              className="h-9 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131620] text-[13px] font-medium text-slate-700 dark:text-slate-200"
+              className="h-9 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1A1138] text-[13px] font-medium text-slate-700 dark:text-slate-200"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="h-9 px-4 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] disabled:opacity-60 text-white text-[13px] font-medium inline-flex items-center gap-2"
+              className="h-9 px-4 rounded-xl bg-[#7A5AF8] hover:bg-[#6938EF] disabled:opacity-60 text-white text-[13px] font-medium inline-flex items-center gap-2"
             >
               {saving && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>Save Changes</span>

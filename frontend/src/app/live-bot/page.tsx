@@ -19,10 +19,10 @@ export default function LiveBotPage() {
   return (
     <main className="flex-1 overflow-y-auto p-5 sm:p-8">
       <div className="max-w-3xl mx-auto space-y-6">
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131620] p-6 sm:p-8 space-y-6">
+        <div className="rounded-2xl border border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#1A1138] p-6 sm:p-8 space-y-6">
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-[#EDE9FE] dark:bg-[#7C3AED]/20 text-[#7C3AED] dark:text-[#C4B5FD] flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-[#EDE9FE] dark:bg-[#7A5AF8]/20 text-[#7A5AF8] dark:text-[#C4B5FD] flex items-center justify-center shrink-0">
                 <Bot className="w-6 h-6" />
               </div>
               <div>
@@ -30,7 +30,7 @@ export default function LiveBotPage() {
                   <h1 className="text-[20px] font-semibold text-slate-900 dark:text-slate-100">
                     Add Fred to Live Call
                   </h1>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#EDE9FE] dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#DDD6FE] text-[11px] font-semibold whitespace-nowrap">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#6938EF] dark:text-[#DDD6FE] text-[11px] font-semibold whitespace-nowrap">
                     Coming Soon
                   </span>
                 </div>
@@ -57,7 +57,7 @@ export default function LiveBotPage() {
                   value={meetingUrl}
                   onChange={(e) => setMeetingUrl(e.target.value)}
                   placeholder="https://meet.google.com/abc-defg-hij"
-                  className="w-full h-10 pl-10 pr-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0E14] text-[13.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7C3AED]"
+                  className="w-full h-10 pl-10 pr-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#100730] text-[13.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7A5AF8]"
                 />
               </div>
             </div>
@@ -74,7 +74,7 @@ export default function LiveBotPage() {
                 type="text"
                 value={botName}
                 onChange={(e) => setBotName(e.target.value)}
-                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0E14] text-[13.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7C3AED]"
+                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#100730] text-[13.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7A5AF8]"
               />
             </div>
 
@@ -84,7 +84,7 @@ export default function LiveBotPage() {
               </span>
               <button
                 type="submit"
-                className="h-9 px-4 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-[13px] font-medium transition-colors"
+                className="h-9 px-4 rounded-xl bg-[#7A5AF8] hover:bg-[#6938EF] text-white text-[13px] font-medium transition-colors"
               >
                 Join Early Access Waitlist
               </button>
@@ -93,8 +93,8 @@ export default function LiveBotPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131620] p-4 space-y-1.5">
-            <Mic className="w-4.5 h-4.5 text-[#7C3AED]" />
+          <div className="rounded-xl border border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#1A1138] p-4 space-y-1.5">
+            <Mic className="w-4.5 h-4.5 text-[#7A5AF8]" />
             <h3 className="text-[13.5px] font-semibold text-slate-900 dark:text-slate-100">
               Live Diarization
             </h3>
@@ -102,8 +102,8 @@ export default function LiveBotPage() {
               Real-time speaker attribution across 30+ languages.
             </p>
           </div>
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131620] p-4 space-y-1.5">
-            <CalendarCheck2 className="w-4.5 h-4.5 text-[#7C3AED]" />
+          <div className="rounded-xl border border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#1A1138] p-4 space-y-1.5">
+            <CalendarCheck2 className="w-4.5 h-4.5 text-[#7A5AF8]" />
             <h3 className="text-[13.5px] font-semibold text-slate-900 dark:text-slate-100">
               Calendar Auto-Join
             </h3>
@@ -111,8 +111,8 @@ export default function LiveBotPage() {
               Configure rules to join internal or external calls automatically.
             </p>
           </div>
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131620] p-4 space-y-1.5">
-            <ShieldCheck className="w-4.5 h-4.5 text-[#7C3AED]" />
+          <div className="rounded-xl border border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#1A1138] p-4 space-y-1.5">
+            <ShieldCheck className="w-4.5 h-4.5 text-[#7A5AF8]" />
             <h3 className="text-[13.5px] font-semibold text-slate-900 dark:text-slate-100">
               Consent Controls
             </h3>

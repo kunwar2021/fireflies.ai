@@ -69,7 +69,7 @@ export default function TopicsPage() {
           {selectedTag && (
             <Link
               href={`/meetings?tag=${encodeURIComponent(selectedTag)}`}
-              className="h-9 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131620] text-[13px] font-medium text-[#7C3AED] dark:text-[#C4B5FD] hover:bg-[#EDE9FE]/50 inline-flex items-center gap-1.5"
+              className="h-9 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1A1138] text-[13px] font-medium text-[#7A5AF8] dark:text-[#C4B5FD] hover:bg-[#EDE9FE]/50 inline-flex items-center gap-1.5"
             >
               <span>Open in Library</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -79,11 +79,11 @@ export default function TopicsPage() {
 
         {loading ? (
           <div className="flex items-center gap-2 text-[13px] text-slate-500">
-            <Loader2 className="w-4 h-4 animate-spin text-[#7C3AED]" />
+            <Loader2 className="w-4 h-4 animate-spin text-[#7A5AF8]" />
             Loading topic trackers...
           </div>
         ) : tags.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131620] p-10 text-center text-[13.5px] text-slate-500">
+          <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-[#1A1138] p-10 text-center text-[13.5px] text-slate-500">
             No topic tags found yet. Add tags when creating or editing a meeting.
           </div>
         ) : (
@@ -97,14 +97,14 @@ export default function TopicsPage() {
                   onClick={() => setSelectedTag(tag.name)}
                   className={`text-left rounded-xl border p-4 transition-all ${
                     active
-                      ? "border-[#7C3AED] bg-[#EDE9FE]/60 dark:bg-[#7C3AED]/20 shadow-sm"
-                      : "border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131620] hover:border-[#7C3AED]/40"
+                      ? "border-[#7A5AF8] bg-[#EDE9FE]/60 dark:bg-[#7A5AF8]/20 shadow-sm"
+                      : "border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#1A1138] hover:border-[#7A5AF8]/40"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <span
                       className="w-7 h-7 rounded-lg flex items-center justify-center text-white"
-                      style={{ backgroundColor: tag.color || "#7C3AED" }}
+                      style={{ backgroundColor: tag.color || "#7A5AF8" }}
                     >
                       <Hash className="w-3.5 h-3.5" />
                     </span>
@@ -134,7 +134,7 @@ export default function TopicsPage() {
                 Loading matching meetings...
               </div>
             ) : meetings.length === 0 ? (
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131620] p-6 text-[13px] text-slate-500">
+              <div className="rounded-xl border border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#1A1138] p-6 text-[13px] text-slate-500">
                 No meetings currently tagged with {selectedTag}.
               </div>
             ) : (
@@ -143,7 +143,7 @@ export default function TopicsPage() {
                   <Link
                     key={m.id}
                     href={`/meetings/${m.id}`}
-                    className="block rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131620] p-4 hover:border-[#7C3AED]/40 transition-colors"
+                    className="block rounded-xl border border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#1A1138] p-4 hover:border-[#7A5AF8]/40 transition-colors"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-[14.5px] font-semibold text-slate-900 dark:text-slate-100">

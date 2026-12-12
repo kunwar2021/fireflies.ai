@@ -16,7 +16,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <SettingsProvider>
         <ToastProvider>
           <WorkspaceProvider>
-            <div className="flex h-screen w-full overflow-hidden bg-[#F8FAFC] dark:bg-[#0B0E14] text-slate-900 dark:text-slate-100">
+            <div className="flex h-screen w-full overflow-hidden bg-[#F7F8FC] dark:bg-[#100730] text-slate-900 dark:text-slate-100">
               <Sidebar />
               <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
                 <TopNavbar />

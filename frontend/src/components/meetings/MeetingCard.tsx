@@ -31,13 +31,13 @@ export function MeetingCard({
       : meeting.action_items_count;
 
   return (
-    <article className="bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-800 rounded-xl p-4 hover:border-[#7C3AED]/40 hover:bg-slate-50/70 dark:hover:bg-[#181C29] transition-all flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <article className="bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-[#2E2356] rounded-xl p-4 hover:border-[#7A5AF8]/40 hover:bg-slate-50/70 dark:hover:bg-[#21183E] transition-all flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       <Link
         href={`/meetings/${meeting.id}`}
         className="flex flex-col gap-1.5 min-w-0 flex-1 group"
       >
         <div className="flex items-center gap-2.5 flex-wrap">
-          <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#7C3AED] dark:group-hover:text-[#C4B5FD] truncate transition-colors">
+          <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#7A5AF8] dark:group-hover:text-[#C4B5FD] truncate transition-colors">
             {meeting.title}
           </h2>
           <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium tabular-nums shrink-0">
@@ -57,13 +57,13 @@ export function MeetingCard({
                   style={{
                     backgroundColor: getSpeakerColor(p.name, p.avatar_color),
                   }}
-                  className="w-6 h-6 rounded-full text-white text-[10px] font-semibold flex items-center justify-center ring-2 ring-white dark:ring-[#131620]"
+                  className="w-6 h-6 rounded-full text-white text-[10px] font-semibold flex items-center justify-center ring-2 ring-white dark:ring-[#1A1138]"
                 >
                   {getInitials(p.name)}
                 </span>
               ))}
               {overflowCount > 0 && (
-                <span className="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] font-semibold flex items-center justify-center ring-2 ring-white dark:ring-[#131620]">
+                <span className="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] font-semibold flex items-center justify-center ring-2 ring-white dark:ring-[#1A1138]">
                   +{overflowCount}
                 </span>
               )}
@@ -80,20 +80,20 @@ export function MeetingCard({
         {meeting.tags.map((tag) => (
           <span
             key={tag.id}
-            className="px-2.5 py-1 rounded-full bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 text-[12px] font-medium text-slate-600 dark:text-slate-300"
+            className="px-2.5 py-1 rounded-full bg-slate-50 dark:bg-[#100730] border border-slate-200 dark:border-slate-700 text-[12px] font-medium text-slate-600 dark:text-slate-300"
           >
             {tag.name}
           </span>
         ))}
 
-        <span className="px-2.5 py-1 rounded-full bg-[#EDE9FE] dark:bg-[#7C3AED]/20 text-[#6D28D9] dark:text-[#DDD6FE] text-[12px] font-medium inline-flex items-center gap-1 tabular-nums">
+        <span className="px-2.5 py-1 rounded-full bg-[#EDE9FE] dark:bg-[#7A5AF8]/20 text-[#6938EF] dark:text-[#DDD6FE] text-[12px] font-medium inline-flex items-center gap-1 tabular-nums">
           <CheckCircle2 className="w-3.5 h-3.5" />
           <span>
             {taskCount} {taskCount === 1 ? "task" : "tasks"}
           </span>
         </span>
 
-        <div className="flex items-center gap-1 pl-2 border-l border-slate-200 dark:border-slate-800">
+        <div className="flex items-center gap-1 pl-2 border-l border-slate-200 dark:border-[#2E2356]">
           <button
             type="button"
             onClick={() => onEdit(meeting)}

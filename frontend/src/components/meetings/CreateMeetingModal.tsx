@@ -166,10 +166,10 @@ export function CreateMeetingModal() {
       onClick={handleClose}
     >
       <div
-        className="w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131620] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1A1138] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-[#2E2356] shrink-0">
           <h2
             id="create-meeting-title"
             className="text-[17px] font-semibold text-slate-900 dark:text-slate-100"
@@ -190,7 +190,7 @@ export function CreateMeetingModal() {
           <div className="px-6 pt-4 shrink-0">
             <div
               role="tablist"
-              className="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-[#0B0E14] rounded-xl border border-slate-200 dark:border-slate-800"
+              className="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-[#100730] rounded-xl border border-slate-200 dark:border-[#2E2356]"
             >
               {(
                 [
@@ -213,7 +213,7 @@ export function CreateMeetingModal() {
                     className={cn(
                       "h-8 rounded-lg text-[13px] transition-all",
                       active
-                        ? "bg-white dark:bg-[#131620] text-[#7C3AED] dark:text-[#C4B5FD] font-semibold shadow-sm"
+                        ? "bg-white dark:bg-[#1A1138] text-[#7A5AF8] dark:text-[#C4B5FD] font-semibold shadow-sm"
                         : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-medium"
                     )}
                   >
@@ -243,8 +243,8 @@ export function CreateMeetingModal() {
                 className={cn(
                   "border-2 border-dashed rounded-xl p-6 cursor-pointer flex flex-col items-center justify-center text-center gap-2 transition-colors",
                   isDragging
-                    ? "border-[#7C3AED] bg-[#EDE9FE]/50 dark:bg-[#7C3AED]/15"
-                    : "border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-[#0B0E14] hover:border-[#7C3AED]/60"
+                    ? "border-[#7A5AF8] bg-[#EDE9FE]/50 dark:bg-[#7A5AF8]/15"
+                    : "border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-[#100730] hover:border-[#7A5AF8]/60"
                 )}
               >
                 <input
@@ -266,7 +266,7 @@ export function CreateMeetingModal() {
                     setError(null);
                   }}
                 />
-                <div className="w-10 h-10 rounded-xl bg-[#EDE9FE] dark:bg-[#7C3AED]/20 text-[#7C3AED] dark:text-[#C4B5FD] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#EDE9FE] dark:bg-[#7A5AF8]/20 text-[#7A5AF8] dark:text-[#C4B5FD] flex items-center justify-center">
                   {selectedFile ? (
                     <FileCheck2 className="w-5 h-5" />
                   ) : (
@@ -309,7 +309,7 @@ export function CreateMeetingModal() {
                   value={pasteText}
                   onChange={(e) => setPasteText(e.target.value)}
                   placeholder={`[00:00] Elena Lin: Welcome everyone to the Q4 sync.\n[00:35] Samir Patel: Let's review our search latency targets.`}
-                  className="w-full p-3 bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 rounded-xl text-[13px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#EDE9FE] dark:focus:ring-[#7C3AED]/30"
+                  className="w-full p-3 bg-white dark:bg-[#100730] border border-slate-200 dark:border-slate-700 rounded-xl text-[13px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7A5AF8] focus:ring-2 focus:ring-[#EDE9FE] dark:focus:ring-[#7A5AF8]/30"
                 />
               </div>
             )}
@@ -329,7 +329,7 @@ export function CreateMeetingModal() {
                     value={manualSummary}
                     onChange={(e) => setManualSummary(e.target.value)}
                     placeholder="Enter key discussion points, decisions, or agenda overview..."
-                    className="w-full p-3 bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 rounded-xl text-[13px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#EDE9FE] dark:focus:ring-[#7C3AED]/30"
+                    className="w-full p-3 bg-white dark:bg-[#100730] border border-slate-200 dark:border-slate-700 rounded-xl text-[13px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7A5AF8] focus:ring-2 focus:ring-[#EDE9FE] dark:focus:ring-[#7A5AF8]/30"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -345,7 +345,7 @@ export function CreateMeetingModal() {
                     value={manualTranscript}
                     onChange={(e) => setManualTranscript(e.target.value)}
                     placeholder="Optional speaker lines (e.g. Elena Lin: We agreed on Friday launch)."
-                    className="w-full p-3 bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 rounded-xl text-[13px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#EDE9FE] dark:focus:ring-[#7C3AED]/30"
+                    className="w-full p-3 bg-white dark:bg-[#100730] border border-slate-200 dark:border-slate-700 rounded-xl text-[13px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7A5AF8] focus:ring-2 focus:ring-[#EDE9FE] dark:focus:ring-[#7A5AF8]/30"
                   />
                 </div>
               </div>
@@ -364,7 +364,7 @@ export function CreateMeetingModal() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Q4 Product Roadmap Sync"
-                className="w-full h-9 px-3 bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 rounded-xl text-[13.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#EDE9FE] dark:focus:ring-[#7C3AED]/30"
+                className="w-full h-9 px-3 bg-white dark:bg-[#100730] border border-slate-200 dark:border-slate-700 rounded-xl text-[13.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7A5AF8] focus:ring-2 focus:ring-[#EDE9FE] dark:focus:ring-[#7A5AF8]/30"
               />
             </div>
 
@@ -383,8 +383,8 @@ export function CreateMeetingModal() {
                       className={cn(
                         "h-7 px-3 rounded-full border text-[12px] font-medium transition-colors",
                         selected
-                          ? "border-[#7C3AED] bg-[#EDE9FE] dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#DDD6FE]"
-                          : "border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0E14] text-slate-600 dark:text-slate-300 hover:border-slate-300"
+                          ? "border-[#7A5AF8] bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#6938EF] dark:text-[#DDD6FE]"
+                          : "border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] text-slate-600 dark:text-slate-300 hover:border-slate-300"
                       )}
                     >
                       {ch}
@@ -401,11 +401,11 @@ export function CreateMeetingModal() {
               >
                 Participants
               </label>
-              <div className="min-h-9 px-2.5 py-1.5 bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 rounded-xl flex flex-wrap items-center gap-1.5 focus-within:border-[#7C3AED]">
+              <div className="min-h-9 px-2.5 py-1.5 bg-white dark:bg-[#100730] border border-slate-200 dark:border-slate-700 rounded-xl flex flex-wrap items-center gap-1.5 focus-within:border-[#7A5AF8]">
                 {participants.map((person) => (
                   <span
                     key={person}
-                    className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-[#EDE9FE] dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#DDD6FE] text-[12px] font-medium"
+                    className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#6938EF] dark:text-[#DDD6FE] text-[12px] font-medium"
                   >
                     <span>{person}</span>
                     <button
@@ -447,7 +447,7 @@ export function CreateMeetingModal() {
               >
                 Topic Tags
               </label>
-              <div className="min-h-9 px-2.5 py-1.5 bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 rounded-xl flex flex-wrap items-center gap-1.5 focus-within:border-[#7C3AED]">
+              <div className="min-h-9 px-2.5 py-1.5 bg-white dark:bg-[#100730] border border-slate-200 dark:border-slate-700 rounded-xl flex flex-wrap items-center gap-1.5 focus-within:border-[#7A5AF8]">
                 {tags.map((tag) => (
                   <span
                     key={tag}
@@ -485,7 +485,7 @@ export function CreateMeetingModal() {
                   <button
                     type="button"
                     onClick={() => addTag(tagInput)}
-                    className="text-[#7C3AED] p-0.5"
+                    className="text-[#7A5AF8] p-0.5"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -494,19 +494,19 @@ export function CreateMeetingModal() {
             </div>
           </div>
 
-          <div className="px-6 py-4 bg-slate-50 dark:bg-[#0B0E14] border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2.5 shrink-0">
+          <div className="px-6 py-4 bg-slate-50 dark:bg-[#100730] border-t border-slate-200 dark:border-[#2E2356] flex items-center justify-end gap-2.5 shrink-0">
             <button
               type="button"
               onClick={handleClose}
               disabled={submitting}
-              className="h-9 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131620] text-[13px] font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              className="h-9 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1A1138] text-[13px] font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="h-9 px-4 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] disabled:opacity-60 text-white text-[13px] font-medium inline-flex items-center gap-2 transition-all active:scale-[0.98]"
+              className="h-9 px-4 rounded-xl bg-[#7A5AF8] hover:bg-[#6938EF] disabled:opacity-60 text-white text-[13px] font-medium inline-flex items-center gap-2 transition-all active:scale-[0.98]"
             >
               {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>

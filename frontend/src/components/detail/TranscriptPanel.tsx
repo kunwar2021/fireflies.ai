@@ -172,8 +172,8 @@ export function TranscriptPanel({
   };
 
   return (
-    <section className="bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-800 rounded-xl flex flex-col min-h-0 overflow-hidden h-full">
-      <div className="p-4 border-b border-slate-200 dark:border-slate-800 space-y-3 shrink-0">
+    <section className="bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-[#2E2356] rounded-xl flex flex-col min-h-0 overflow-hidden h-full">
+      <div className="p-4 border-b border-slate-200 dark:border-[#2E2356] space-y-3 shrink-0">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
             Transcript
@@ -187,7 +187,7 @@ export function TranscriptPanel({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search transcript..."
-                className="w-full h-8 pl-8 pr-16 bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7C3AED]"
+                className="w-full h-8 pl-8 pr-16 bg-white dark:bg-[#100730] border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7A5AF8]"
               />
               {searchQuery.trim() && (
                 <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
@@ -225,8 +225,8 @@ export function TranscriptPanel({
             className={cn(
               "h-7 px-2.5 rounded-full border text-[12px] font-medium whitespace-nowrap transition-colors",
               selectedSpeaker === "ALL"
-                ? "bg-[#EDE9FE] dark:bg-[#7C3AED]/25 border-[#7C3AED] text-[#6D28D9] dark:text-[#DDD6FE]"
-                : "bg-white dark:bg-[#0B0E14] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                ? "bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 border-[#7A5AF8] text-[#6938EF] dark:text-[#DDD6FE]"
+                : "bg-white dark:bg-[#100730] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
             )}
           >
             All Speakers
@@ -239,8 +239,8 @@ export function TranscriptPanel({
               className={cn(
                 "h-7 px-2.5 rounded-full border text-[12px] font-medium whitespace-nowrap transition-colors",
                 selectedSpeaker === name
-                  ? "bg-[#EDE9FE] dark:bg-[#7C3AED]/25 border-[#7C3AED] text-[#6D28D9] dark:text-[#DDD6FE]"
-                  : "bg-white dark:bg-[#0B0E14] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                  ? "bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 border-[#7A5AF8] text-[#6938EF] dark:text-[#DDD6FE]"
+                  : "bg-white dark:bg-[#100730] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
               )}
             >
               {name}
@@ -273,7 +273,7 @@ export function TranscriptPanel({
                 className={cn(
                   "p-4 transition-colors group",
                   isActive
-                    ? "bg-[#EDE9FE]/60 dark:bg-[#7C3AED]/20 border-l-[3px] border-[#7C3AED]"
+                    ? "bg-[#EDE9FE]/60 dark:bg-[#7A5AF8]/20 border-l-[3px] border-[#7A5AF8]"
                     : segment.is_highlighted
                     ? "bg-amber-50/60 dark:bg-amber-950/20 border-l-[3px] border-amber-400"
                     : "hover:bg-slate-50/80 dark:hover:bg-slate-800/30",
@@ -294,12 +294,12 @@ export function TranscriptPanel({
                     <button
                       type="button"
                       onClick={() => onSeek(segment.start_time_seconds)}
-                      className="text-[11.5px] font-medium text-[#7C3AED] dark:text-[#C4B5FD] hover:underline tabular-nums shrink-0"
+                      className="text-[11.5px] font-medium text-[#7A5AF8] dark:text-[#C4B5FD] hover:underline tabular-nums shrink-0"
                     >
                       {formatTimestamp(segment.start_time_seconds)}
                     </button>
                     {isActive && (
-                      <span className="h-4 px-1.5 rounded bg-[#7C3AED] text-white text-[10px] font-medium inline-flex items-center shrink-0">
+                      <span className="h-4 px-1.5 rounded bg-[#7A5AF8] text-white text-[10px] font-medium inline-flex items-center shrink-0">
                         {isPlaying ? "Playing" : "Active"}
                       </span>
                     )}
@@ -367,12 +367,12 @@ export function TranscriptPanel({
                         className={cn(
                           "rounded-lg border px-2.5 py-1.5 text-[12px] flex items-start justify-between gap-2",
                           ann.kind === "soundbite"
-                            ? "border-[#7C3AED]/30 bg-[#EDE9FE]/50 dark:bg-[#7C3AED]/15 text-slate-800 dark:text-slate-200"
-                            : "border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0E14] text-slate-700 dark:text-slate-300"
+                            ? "border-[#7A5AF8]/30 bg-[#EDE9FE]/50 dark:bg-[#7A5AF8]/15 text-slate-800 dark:text-slate-200"
+                            : "border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#100730] text-slate-700 dark:text-slate-300"
                         )}
                       >
                         <div className="min-w-0">
-                          <span className="font-semibold text-[11px] uppercase tracking-wide text-[#7C3AED] dark:text-[#C4B5FD] mr-1.5">
+                          <span className="font-semibold text-[11px] uppercase tracking-wide text-[#7A5AF8] dark:text-[#C4B5FD] mr-1.5">
                             {ann.kind === "soundbite" ? "Soundbite" : "Comment"} •{" "}
                             {ann.author_name}:
                           </span>
@@ -408,12 +408,12 @@ export function TranscriptPanel({
                           ? "Name or note for this soundbite clip..."
                           : "Add a team comment on this line..."
                       }
-                      className="flex-1 h-8 px-2.5 rounded-lg border border-[#7C3AED] bg-white dark:bg-[#0B0E14] text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none"
+                      className="flex-1 h-8 px-2.5 rounded-lg border border-[#7A5AF8] bg-white dark:bg-[#100730] text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none"
                     />
                     <button
                       type="submit"
                       disabled={!composerText.trim() || submittingNote}
-                      className="h-8 px-3 rounded-lg bg-[#7C3AED] hover:bg-[#6D28D9] disabled:opacity-50 text-white text-[12px] font-medium"
+                      className="h-8 px-3 rounded-lg bg-[#7A5AF8] hover:bg-[#6938EF] disabled:opacity-50 text-white text-[12px] font-medium"
                     >
                       Save
                     </button>

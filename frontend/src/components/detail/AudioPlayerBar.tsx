@@ -56,7 +56,7 @@ export function AudioPlayerBar({ audio, chapters }: AudioPlayerBarProps) {
   }, [chapters, audio.duration]);
 
   return (
-    <footer className="h-[72px] shrink-0 bg-white dark:bg-[#131620] border-t border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between gap-4 sm:gap-6 no-print">
+    <footer className="h-[72px] shrink-0 bg-white dark:bg-[#1A1138] border-t border-slate-200 dark:border-[#2E2356] px-4 sm:px-6 flex items-center justify-between gap-4 sm:gap-6 no-print">
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button
           type="button"
@@ -71,7 +71,7 @@ export function AudioPlayerBar({ audio, chapters }: AudioPlayerBarProps) {
           type="button"
           onClick={audio.togglePlay}
           aria-label={audio.isPlaying ? "Pause playback" : "Start playback"}
-          className="w-10 h-10 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white flex items-center justify-center transition-all active:scale-95 shadow-sm"
+          className="w-10 h-10 rounded-full bg-[#7A5AF8] hover:bg-[#6938EF] text-white flex items-center justify-center transition-all active:scale-95 shadow-sm"
         >
           {audio.isPlaying ? (
             <Pause className="w-4.5 h-4.5 fill-current" />
@@ -106,9 +106,9 @@ export function AudioPlayerBar({ audio, chapters }: AudioPlayerBarProps) {
               className={cn(
                 "w-full rounded-full transition-colors cursor-pointer",
                 isPlayed
-                  ? "bg-[#7C3AED]"
+                  ? "bg-[#7A5AF8]"
                   : "bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600",
-                isChapter && "ring-1 ring-[#C4B5FD] dark:ring-[#7C3AED]/70"
+                isChapter && "ring-1 ring-[#C4B5FD] dark:ring-[#7A5AF8]/70"
               )}
             />
           );
@@ -127,7 +127,7 @@ export function AudioPlayerBar({ audio, chapters }: AudioPlayerBarProps) {
           type="button"
           onClick={audio.cycleSpeed}
           title="Cycle playback speed"
-          className="h-7 px-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0E14] hover:bg-[#EDE9FE] dark:hover:bg-[#7C3AED]/25 hover:text-[#6D28D9] dark:hover:text-[#DDD6FE] text-[12px] font-medium text-slate-700 dark:text-slate-200 tabular-nums transition-colors"
+          className="h-7 px-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#100730] hover:bg-[#EDE9FE] dark:hover:bg-[#7A5AF8]/25 hover:text-[#6938EF] dark:hover:text-[#DDD6FE] text-[12px] font-medium text-slate-700 dark:text-slate-200 tabular-nums transition-colors"
         >
           {audio.speed}x
         </button>
@@ -152,7 +152,7 @@ export function AudioPlayerBar({ audio, chapters }: AudioPlayerBarProps) {
             value={audio.isMuted ? 0 : audio.volume}
             onChange={(e) => audio.setVolume(Number(e.target.value))}
             aria-label="Volume"
-            className="w-20 accent-[#7C3AED] h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full cursor-pointer"
+            className="w-20 accent-[#7A5AF8] h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full cursor-pointer"
           />
         </div>
       </div>

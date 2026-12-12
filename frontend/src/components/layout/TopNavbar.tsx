@@ -59,13 +59,13 @@ export function TopNavbar() {
   };
 
   return (
-    <header className="h-16 shrink-0 w-full bg-white dark:bg-[#131620] border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between gap-3">
+    <header className="h-15 shrink-0 w-full bg-white dark:bg-[#1A1138] border-b border-slate-200 dark:border-[#2E2356] px-4 sm:px-6 flex items-center justify-between gap-3">
       <div className="flex items-center gap-2.5 flex-1 min-w-0">
         <button
           type="button"
           onClick={() => setMobileSidebarOpen(true)}
           aria-label="Open navigation menu"
-          className="md:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+          className="md:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-[#342862] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#24184E]"
         >
           <Menu className="w-4.5 h-4.5" />
         </button>
@@ -73,13 +73,13 @@ export function TopNavbar() {
         <button
           type="button"
           onClick={() => openSearch()}
-          className="relative w-full max-w-md h-9 pl-9 pr-14 bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-700 hover:border-[#7C3AED]/50 rounded-xl text-[13px] text-slate-400 dark:text-slate-400 flex items-center text-left transition-all"
+          className="relative w-full max-w-md h-9 pl-9 pr-14 bg-[#F7F8FC] dark:bg-[#100730] border border-slate-200 dark:border-[#342862] hover:border-[#7A5AF8]/60 rounded-xl text-[13px] text-slate-500 dark:text-[#B5ABD9] flex items-center text-left transition-all"
         >
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-400 dark:text-[#8C80BA] absolute left-3 top-1/2 -translate-y-1/2" />
           <span className="truncate">
             Search meetings, speakers, or transcripts...
           </span>
-          <kbd className="hidden sm:inline-flex absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md">
+          <kbd className="hidden sm:inline-flex absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[11px] font-medium text-slate-500 dark:text-[#BDB4FE] bg-white dark:bg-[#24184E] border border-slate-200 dark:border-[#3B2C6E] rounded-md">
             ⌘K
           </kbd>
         </button>
@@ -89,10 +89,10 @@ export function TopNavbar() {
         <button
           type="button"
           onClick={openCreate}
-          className="h-9 px-3.5 sm:px-4 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-[13px] font-medium rounded-xl flex items-center gap-1.5 transition-all active:scale-[0.98] shadow-sm"
+          className="h-9 px-3.5 sm:px-4 bg-[#7A5AF8] hover:bg-[#6938EF] text-white text-[13px] font-medium rounded-xl flex items-center gap-1.5 transition-all active:scale-[0.98] shadow-sm"
         >
           <Plus className="w-4 h-4" />
-          <span>New Meeting</span>
+          <span>Capture / Upload</span>
         </button>
 
         <div className="relative" ref={popoverRef}>
@@ -100,26 +100,26 @@ export function TopNavbar() {
             type="button"
             onClick={() => setNotifOpen((prev) => !prev)}
             aria-label="Notifications"
-            className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0E14] hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-colors relative"
+            className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-colors relative"
           >
             <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
-              <span className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-[#7C3AED]" />
+              <span className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-[#7A5AF8]" />
             )}
           </button>
 
           {notifOpen && (
-            <div className="absolute right-0 mt-2 w-80 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131620] shadow-xl z-40 overflow-hidden">
-              <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div className="absolute right-0 mt-2 w-80 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1A1138] shadow-xl z-40 overflow-hidden">
+              <div className="px-4 py-3 border-b border-slate-200 dark:border-[#2E2356] flex items-center justify-between">
                 <div className="flex items-center gap-1.5 text-[13px] font-semibold text-slate-900 dark:text-slate-100">
-                  <Sparkles className="w-3.5 h-3.5 text-[#7C3AED]" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#7A5AF8]" />
                   <span>Notifications</span>
                 </div>
                 {unreadCount > 0 && (
                   <button
                     type="button"
                     onClick={markAllRead}
-                    className="text-[11px] font-medium text-[#7C3AED] hover:underline inline-flex items-center gap-1"
+                    className="text-[11px] font-medium text-[#7A5AF8] hover:underline inline-flex items-center gap-1"
                   >
                     <CheckCheck className="w-3 h-3" />
                     Mark read
@@ -135,7 +135,7 @@ export function TopNavbar() {
                     <span
                       className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${
                         item.unread
-                          ? "bg-[#7C3AED]"
+                          ? "bg-[#7A5AF8]"
                           : "bg-slate-200 dark:bg-slate-700"
                       }`}
                     />

@@ -348,7 +348,7 @@ function MeetingDetailContent() {
   if (loading) {
     return (
       <div className="flex-1 flex items-center justify-center gap-2.5 text-[14px] text-slate-500">
-        <Loader2 className="w-5 h-5 animate-spin text-[#7C3AED]" />
+        <Loader2 className="w-5 h-5 animate-spin text-[#7A5AF8]" />
         <span>Loading meeting workspace...</span>
       </div>
     );
@@ -362,7 +362,7 @@ function MeetingDetailContent() {
         </p>
         <Link
           href="/meetings"
-          className="h-9 px-4 rounded-xl bg-[#7C3AED] text-white text-[13px] font-medium inline-flex items-center gap-1.5"
+          className="h-9 px-4 rounded-xl bg-[#7A5AF8] text-white text-[13px] font-medium inline-flex items-center gap-1.5"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Meetings
