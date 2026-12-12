@@ -74,9 +74,9 @@ export function AudioPlayerBar({ audio, chapters }: AudioPlayerBarProps) {
           className="w-10 h-10 rounded-full bg-[#7A5AF8] hover:bg-[#6938EF] text-white flex items-center justify-center transition-all active:scale-95 shadow-sm"
         >
           {audio.isPlaying ? (
-            <Pause className="w-4.5 h-4.5 fill-current" />
+            <Pause className="w-[18px] h-[18px] fill-current" />
           ) : (
-            <Play className="w-4.5 h-4.5 fill-current ml-0.5" />
+            <Play className="w-[18px] h-[18px] fill-current ml-0.5" />
           )}
         </button>
 

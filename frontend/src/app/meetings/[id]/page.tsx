@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Loader2 } from "lucide-react";
@@ -64,6 +64,7 @@ function MeetingDetailContent() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [askLoading, setAskLoading] = useState(false);
+  const highlightPendingRef = useRef<Set<string>>(new Set());
 
   const loadMeeting = useCallback(async () => {
     setLoading(true);
@@ -215,6 +216,8 @@ function MeetingDetailContent() {
   };
 
   const handleToggleHighlight = async (segment: TranscriptSegmentOut) => {
+    if (highlightPendingRef.current.has(segment.id)) return;
+    highlightPendingRef.current.add(segment.id);
     try {
       const updated = await toggleSegmentHighlight(
         segment.id,
@@ -237,6 +240,8 @@ function MeetingDetailContent() {
       toast.error(
         err instanceof Error ? err.message : "Failed to update highlight"
       );
+    } finally {
+      highlightPendingRef.current.delete(segment.id);
     }
   };
 

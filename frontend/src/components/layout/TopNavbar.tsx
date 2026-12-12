@@ -81,13 +81,13 @@ export function TopNavbar() {
           aria-label="Open navigation menu"
           className="md:hidden w-9 h-9 rounded-lg border border-slate-200 dark:border-[#2E2E35] flex items-center justify-center text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-[#1E1E22]"
         >
-          <Menu className="w-4.5 h-4.5" />
+          <Menu className="w-[18px] h-[18px]" />
         </button>
 
         <button
           type="button"
           onClick={() => openSearch()}
-          className="relative w-full max-w-md h-8.5 pl-9 pr-14 bg-slate-50 dark:bg-[#18181B] border border-slate-200 dark:border-[#2A2A32] hover:border-[#7A5AF8]/60 rounded-lg text-[12.5px] text-slate-500 dark:text-zinc-400 flex items-center text-left transition-all"
+          className="relative w-full max-w-md h-9 pl-9 pr-14 bg-slate-50 dark:bg-[#18181B] border border-slate-200 dark:border-[#2A2A32] hover:border-[#7A5AF8]/60 rounded-lg text-[12.5px] text-slate-500 dark:text-zinc-400 flex items-center text-left transition-all"
         >
           <Search className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
           <span className="truncate">
@@ -113,7 +113,7 @@ export function TopNavbar() {
             type="button"
             onClick={() => setNotifOpen((prev) => !prev)}
             aria-label="Notifications"
-            className="relative w-8.5 h-8.5 rounded-lg border border-slate-200 dark:border-[#2A2A32] bg-white dark:bg-[#18181B] hover:bg-slate-50 dark:hover:bg-[#222228] flex items-center justify-center text-slate-600 dark:text-zinc-300 transition-colors"
+            className="relative w-9 h-9 rounded-lg border border-slate-200 dark:border-[#2A2A32] bg-white dark:bg-[#18181B] hover:bg-slate-50 dark:hover:bg-[#222228] flex items-center justify-center text-slate-600 dark:text-zinc-300 transition-colors"
           >
             <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
@@ -127,7 +127,7 @@ export function TopNavbar() {
                 <span className="text-[13px] font-semibold text-slate-900 dark:text-zinc-100">
                   Notifications
                 </span>
-                {unreadCount > 0 && (
+                {unreadCount > 0 ? (
                   <button
                     type="button"
                     onClick={markAllRead}
@@ -136,6 +136,10 @@ export function TopNavbar() {
                     <CheckCheck className="w-3.5 h-3.5" />
                     Mark read
                   </button>
+                ) : (
+                  <span className="text-[11.5px] text-emerald-500 font-medium">
+                    All caught up
+                  </span>
                 )}
               </div>
               <div className="divide-y divide-slate-100 dark:divide-[#242429] max-h-72 overflow-y-auto">
@@ -166,49 +170,69 @@ export function TopNavbar() {
         </div>
 
         <div className="relative" ref={captureRef}>
-          <div className="flex items-center">
-            <button
-              type="button"
-              onClick={openCreate}
-              className="h-8.5 pl-3 pr-2.5 bg-[#6D5EF9] hover:bg-[#5E4DF2] text-white text-[12.5px] font-medium rounded-l-lg flex items-center gap-1.5 transition-colors"
-            >
-              <Video className="w-3.5 h-3.5" />
-              <span>Capture</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setCaptureOpen((prev) => !prev)}
-              aria-label="More capture options"
-              className="h-8.5 px-1.5 bg-[#6D5EF9] hover:bg-[#5E4DF2] border-l border-white/20 text-white rounded-r-lg flex items-center justify-center transition-colors"
-            >
-              <ChevronDown className="w-3.5 h-3.5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setCaptureOpen((prev) => !prev)}
+            aria-expanded={captureOpen}
+            aria-haspopup="menu"
+            className="h-9 px-3 bg-[#6D5EF9] hover:bg-[#5E4DF2] text-white text-[12.5px] font-medium rounded-lg flex items-center gap-1.5 transition-colors"
+          >
+            <Video className="w-3.5 h-3.5" />
+            <span>Capture</span>
+            <ChevronDown className="w-3.5 h-3.5 opacity-80" />
+          </button>
 
           {captureOpen && (
-            <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-[#18181B] border border-slate-200 dark:border-[#2E2E35] rounded-xl shadow-xl z-40 py-1.5">
+            <div
+              role="menu"
+              className="absolute right-0 mt-2 w-64 bg-white dark:bg-[#18181B] border border-slate-200 dark:border-[#2E2E35] rounded-xl shadow-xl z-40 py-1.5"
+            >
+              <div className="px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                Capture or Import Meeting
+              </div>
               <button
                 type="button"
+                role="menuitem"
                 onClick={() => {
                   setCaptureOpen(false);
                   openCreate();
                 }}
                 className="w-full px-3.5 py-2 text-left text-[12.5px] text-slate-700 dark:text-zinc-200 hover:bg-slate-50 dark:hover:bg-[#222228] flex items-center gap-2.5"
               >
-                <Upload className="w-3.5 h-3.5 text-[#7A5AF8]" />
-                <span>Upload / Paste Transcript</span>
+                <Upload className="w-3.5 h-3.5 text-[#7A5AF8] shrink-0" />
+                <div>
+                  <div className="font-medium">Upload / Paste Transcript</div>
+                  <div className="text-[11px] text-slate-400 dark:text-zinc-500">
+                    .txt, .vtt, .srt, .json or manual form
+                  </div>
+                </div>
               </button>
               <Link
                 href="/live-bot"
+                role="menuitem"
                 onClick={() => setCaptureOpen(false)}
                 className="w-full px-3.5 py-2 text-left text-[12.5px] text-slate-700 dark:text-zinc-200 hover:bg-slate-50 dark:hover:bg-[#222228] flex items-center justify-between gap-2"
               >
                 <span className="flex items-center gap-2.5">
-                  <Bot className="w-3.5 h-3.5 text-[#7A5AF8]" />
+                  <Bot className="w-3.5 h-3.5 text-[#7A5AF8] shrink-0" />
                   <span>Add Fred to Live Call</span>
                 </span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#26262E] text-slate-400">
-                  Soon
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#26262E] text-slate-400 shrink-0">
+                  Coming Soon
+                </span>
+              </Link>
+              <Link
+                href="/integrations"
+                role="menuitem"
+                onClick={() => setCaptureOpen(false)}
+                className="w-full px-3.5 py-2 text-left text-[12.5px] text-slate-700 dark:text-zinc-200 hover:bg-slate-50 dark:hover:bg-[#222228] flex items-center justify-between gap-2"
+              >
+                <span className="flex items-center gap-2.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#7A5AF8] shrink-0" />
+                  <span>Live Speech-to-Text</span>
+                </span>
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#26262E] text-slate-400 shrink-0">
+                  Coming Soon
                 </span>
               </Link>
             </div>

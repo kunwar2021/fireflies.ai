@@ -38,7 +38,7 @@ export function ConfirmDialog({
         <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-3">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
-              <AlertTriangle className="w-4.5 h-4.5" />
+              <AlertTriangle className="w-[18px] h-[18px]" />
             </div>
             <div>
               <h3

@@ -174,7 +174,7 @@ export default function SettingsPage() {
           <div className="divide-y divide-slate-100 dark:divide-slate-800">
             <div className="py-3 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <Share2 className="w-4.5 h-4.5 text-[#7A5AF8]" />
+                <Share2 className="w-[18px] h-[18px] text-[#7A5AF8]" />
                 <div>
                   <div className="text-[13.5px] font-medium text-slate-900 dark:text-slate-100">
                     Team Sharing &amp; Permissions
@@ -191,7 +191,7 @@ export default function SettingsPage() {
 
             <div className="py-3 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <AudioLines className="w-4.5 h-4.5 text-[#7A5AF8]" />
+                <AudioLines className="w-[18px] h-[18px] text-[#7A5AF8]" />
                 <div>
                   <div className="text-[13.5px] font-medium text-slate-900 dark:text-slate-100">
                     Real-Time Speech-to-Text

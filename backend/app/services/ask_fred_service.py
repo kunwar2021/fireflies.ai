@@ -8,11 +8,18 @@ from app.services.llm_client import call_llm_structured
 from app.services.transcript_parser import format_timestamp
 
 _STOPWORDS = {
-    "a", "an", "and", "are", "as", "at", "be", "by", "can", "could", "did", "do", "does",
+    "a", "about", "an", "and", "are", "as", "at", "be", "by", "can", "could", "did", "do", "does",
     "for", "from", "had", "has", "have", "how", "i", "in", "is", "it", "me", "my", "of",
     "on", "or", "our", "say", "said", "should", "tell", "that", "the", "their", "them",
     "there", "these", "they", "this", "to", "us", "was", "we", "were", "what", "when",
     "where", "which", "who", "why", "will", "with", "would", "you", "your",
+}
+
+_INTENT_META_TOKENS = {
+    "action", "agree", "agreed", "approved", "blocker", "blockers", "concluded",
+    "decide", "decided", "decision", "decisions", "discuss", "discussed",
+    "item", "items", "meeting", "problem", "problems", "risk", "risks",
+    "summarize", "summary", "task", "tasks",
 }
 
 _DECISION_CUES = ("decided", "decision", "agree", "agreed", "approved", "confirm", "confirmed", "going with", "let's go", "settled on", "ship")
@@ -58,24 +65,35 @@ def _score_segments(
     cue_words: tuple[str, ...] = (),
 ) -> list[tuple[float, TranscriptSegment]]:
     q_tokens = _tokenize(question)
+    topic_tokens = q_tokens - _INTENT_META_TOKENS
+    effective_tokens = topic_tokens if topic_tokens else q_tokens
+    q_ordered = [
+        t for t in re.findall(r"[a-z0-9]{2,}", question.lower())
+        if t not in _STOPWORDS and t not in _INTENT_META_TOKENS
+    ]
+    topic_bigrams = [
+        f"{q_ordered[i]} {q_ordered[i + 1]}" for i in range(len(q_ordered) - 1)
+    ]
     q_lower = question.lower()
     scored: list[tuple[float, TranscriptSegment]] = []
 
     for seg in segments:
         seg_lower = seg.text.lower()
         seg_tokens = _tokenize(seg.text)
-        overlap = len(q_tokens & seg_tokens)
-        score = float(overlap) * 2.0
+        overlap = len(effective_tokens & seg_tokens)
+        score = float(overlap) * 4.5
 
-        # Boost when question references a speaker by name or first name
+        for phrase in topic_bigrams:
+            if phrase in seg_lower:
+                score += 6.0
+
         speaker_parts = [p.lower() for p in seg.speaker_name.split() if len(p) > 2]
         if any(part in q_lower for part in speaker_parts):
             score += 3.5
 
-        # Boost intent-specific cues
         if cue_words:
             cue_hits = sum(1 for cue in cue_words if cue in seg_lower)
-            score += cue_hits * 2.5
+            score += cue_hits * (1.0 if topic_tokens else 2.5)
 
         if seg.is_highlighted:
             score += 0.5

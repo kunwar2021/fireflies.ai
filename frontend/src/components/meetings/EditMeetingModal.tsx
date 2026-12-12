@@ -218,6 +218,7 @@ export function EditMeetingModal({
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === ",") {
                       e.preventDefault();
+                      e.stopPropagation();
                       addTag(tagInput);
                     }
                   }}
@@ -267,6 +268,7 @@ export function EditMeetingModal({
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       e.preventDefault();
+                      e.stopPropagation();
                       addParticipant();
                     }
                   }}
@@ -280,6 +282,7 @@ export function EditMeetingModal({
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       e.preventDefault();
+                      e.stopPropagation();
                       addParticipant();
                     }
                   }}

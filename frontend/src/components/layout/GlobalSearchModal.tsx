@@ -129,7 +129,7 @@ export function GlobalSearchModal() {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 h-14 border-b border-slate-200 dark:border-[#27272E] shrink-0">
-          <Search className="w-4.5 h-4.5 text-[#7A5AF8] shrink-0" />
+          <Search className="w-[18px] h-[18px] text-[#7A5AF8] shrink-0" />
           <input
             ref={inputRef}
             type="text"

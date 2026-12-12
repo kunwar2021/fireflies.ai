@@ -94,7 +94,7 @@ export default function LiveBotPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="rounded-xl border border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#1A1138] p-4 space-y-1.5">
-            <Mic className="w-4.5 h-4.5 text-[#7A5AF8]" />
+            <Mic className="w-[18px] h-[18px] text-[#7A5AF8]" />
             <h3 className="text-[13.5px] font-semibold text-slate-900 dark:text-slate-100">
               Live Diarization
             </h3>
@@ -103,7 +103,7 @@ export default function LiveBotPage() {
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#1A1138] p-4 space-y-1.5">
-            <CalendarCheck2 className="w-4.5 h-4.5 text-[#7A5AF8]" />
+            <CalendarCheck2 className="w-[18px] h-[18px] text-[#7A5AF8]" />
             <h3 className="text-[13.5px] font-semibold text-slate-900 dark:text-slate-100">
               Calendar Auto-Join
             </h3>
@@ -112,7 +112,7 @@ export default function LiveBotPage() {
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#1A1138] p-4 space-y-1.5">
-            <ShieldCheck className="w-4.5 h-4.5 text-[#7A5AF8]" />
+            <ShieldCheck className="w-[18px] h-[18px] text-[#7A5AF8]" />
             <h3 className="text-[13.5px] font-semibold text-slate-900 dark:text-slate-100">
               Consent Controls
             </h3>

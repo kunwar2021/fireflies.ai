@@ -112,7 +112,7 @@ export default function TopicsPage() {
                       {tag.meeting_count}
                     </span>
                   </div>
-                  <div className="text-[14px] font-semibold text-slate-900 dark:text-slate-100 truncate">
+                  <div className="text-[14px] font-semibold text-slate-900 dark:text-slate-100 leading-snug">
                     {tag.name}
                   </div>
                   <div className="text-[11.5px] text-slate-500 dark:text-slate-400">

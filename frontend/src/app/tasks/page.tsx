@@ -151,7 +151,7 @@ export default function TaskManagerPage() {
                       : "text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200"
                   )}
                 >
-                  {s}
+                  {s === "open" ? "Open" : s === "completed" ? "Completed" : "All"}
                 </button>
               ))}
             </div>
@@ -209,10 +209,10 @@ export default function TaskManagerPage() {
                           task.is_completed ? "Reopen task" : "Complete task"
                         }
                         className={cn(
-                          "mt-0.5 w-4.5 h-4.5 rounded border flex items-center justify-center shrink-0 transition-colors",
+                          "mt-0.5 w-[18px] h-[18px] rounded border flex items-center justify-center shrink-0 transition-colors",
                           task.is_completed
                             ? "bg-[#7A5AF8] border-[#7A5AF8] text-white"
-                            : "border-slate-300 dark:border-zinc-600 hover:border-[#7A5AF8]"
+                            : "border-slate-300 dark:border-zinc-500 hover:border-[#7A5AF8]"
                         )}
                       >
                         {task.is_completed && (
