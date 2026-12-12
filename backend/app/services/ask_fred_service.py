@@ -101,6 +101,7 @@ def _score_segments(
         f"{q_ordered[i]} {q_ordered[i + 1]}" for i in range(len(q_ordered) - 1)
     ]
     q_lower = question.lower()
+    q_words = set(re.findall(r"[a-z0-9]{2,}", q_lower))
     scored: list[tuple[float, TranscriptSegment]] = []
 
     for seg in segments:
@@ -114,7 +115,7 @@ def _score_segments(
                 score += 6.0
 
         speaker_parts = [p.lower() for p in seg.speaker_name.split() if len(p) > 2]
-        if any(part in q_lower for part in speaker_parts):
+        if any(part in q_words for part in speaker_parts):
             score += 3.5
 
         if cue_words:
@@ -183,11 +184,49 @@ def _answer_deterministic(meeting: Meeting, question: str) -> tuple[str, list[di
         transcript_vocab |= _tokenize(seg.text) | _tokenize(seg.speaker_name)
     missing_tokens = topic_tokens - transcript_vocab
 
+    when_cues = (
+        "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+        "today", "tomorrow", "next week", "october", "november", "december", "move", "date",
+    )
+    temporal_cues = (
+        when_cues
+        if any(w in q_lower for w in ("when", "date", "deadline", "day", "time", "schedule", "timeline"))
+        else ()
+    )
+    action_intent_cues = (
+        _ACTION_CUES
+        if any(w in q_lower for w in ("who", "did", "will", "do"))
+        else ()
+    )
+    combined_cues = temporal_cues + action_intent_cues
+
     if topic_tokens and missing_tokens:
-        # When a specific topic qualifier (e.g. "salary" in "salary budget") never appears,
-        # state that it wasn't discussed rather than returning loosely matching lines.
-        ranked_partial = _score_segments(question, segments)
-        partial_segs = [seg for score, seg in ranked_partial if score > 0][:1]
+        ranked_partial = _score_segments(question, segments, combined_cues)
+        direct_matches = [seg for score, seg in ranked_partial if score >= 3.5][:3]
+        partial_segs = list(direct_matches)
+
+        if len(partial_segs) == 1:
+            next_seg = next(
+                (s for s in segments if s.sequence_order == partial_segs[0].sequence_order + 1),
+                None,
+            )
+            if (
+                next_seg
+                and re.search(r"\b(that|it|this)\b", next_seg.text.lower())
+                and any(cue in next_seg.text.lower() for cue in _ACTION_CUES + ("i can", "yes", "agreed"))
+            ):
+                partial_segs.append(next_seg)
+
+        if len(partial_segs) < 3:
+            seen_ids = {s.id for s in partial_segs}
+            min_score = 2.0 if direct_matches else 0.01
+            for score, seg in ranked_partial:
+                if score >= min_score and seg.id not in seen_ids:
+                    partial_segs.append(seg)
+                    seen_ids.add(seg.id)
+                    if len(partial_segs) >= 3:
+                        break
+
         missing_words = [
             q_token_map[tok] for tok in q_token_map if tok in missing_tokens
         ]
@@ -197,11 +236,16 @@ def _answer_deterministic(meeting: Meeting, question: str) -> tuple[str, list[di
                 f"This wasn't discussed in **{meeting.title}** (no mention of *{missing_label}* in the transcript).",
                 [],
             )
-        partial_ref = f"[{format_timestamp(partial_segs[0].start_time_seconds)}]"
+
+        citations = [_build_citation(seg) for seg in partial_segs]
+        lines = [
+            f"- **{seg.speaker_name}** [{format_timestamp(seg.start_time_seconds)}]: {seg.text.strip()}"
+            for seg in partial_segs
+        ]
         return (
-            f"This wasn't discussed in **{meeting.title}** — *{missing_label}* is not mentioned in the transcript "
-            f"(the closest related line is at {partial_ref}: \"{partial_segs[0].text.strip()}\").",
-            [],
+            f"No exact match for *{missing_label}* in **{meeting.title}**. "
+            f"Here are the closest related lines from the transcript:\n\n" + "\n".join(lines),
+            citations,
         )
 
     if any(term in q_lower for term in ("decision", "decided", "agreed", "approved", "concluded")):

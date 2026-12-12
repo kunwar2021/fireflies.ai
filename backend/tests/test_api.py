@@ -500,8 +500,11 @@ def test_ask_fred_unmentioned_topic_and_launch_date(client: TestClient) -> None:
     salary_q = client.post(f"/api/meetings/{mid}/ask", json={"question": "What is the salary budget?"})
     assert salary_q.status_code == 200
     salary_data = salary_q.json()
-    assert "wasn't discussed" in salary_data["content"].lower()
-    assert salary_data["citations"] == []
+    assert "wasn't discussed" not in salary_data["content"].lower()
+    assert "closest related lines" in salary_data["content"].lower()
+    assert "salary" in salary_data["content"].lower()
+    assert "00:55" in salary_data["content"]
+    assert len(salary_data["citations"]) >= 1
 
     k8s_q = client.post(f"/api/meetings/{mid}/ask", json={"question": "What is the Kubernetes cluster size?"})
     assert k8s_q.status_code == 200
@@ -604,3 +607,55 @@ def test_ask_fred_temporal_schedule_query(client: TestClient) -> None:
     assert "wasn't discussed" not in data["content"].lower()
     assert "november" in data["content"].lower()
     assert len(data["citations"]) >= 1
+
+
+def test_ask_fred_partial_match_closest_related_lines(client: TestClient) -> None:
+    transcript = "\n".join([
+        "[00:00] Elena Lin: Let's get started. The goal today is to lock the launch plan for the mobile app.",
+        "[00:08] Samir Patel: The build is mostly ready. Two bugs are still open on the login screen.",
+        "[00:15] Priya Nair: How serious are they? We announced Friday to the waitlist.",
+        "[00:21] Samir Patel: One crashes the app on older phones, so it has to be fixed before launch.",
+        "[00:29] Elena Lin: Then we move the launch to next Tuesday. Is everyone fine with that?",
+        "[00:36] Priya Nair: Yes. I will email the waitlist about the new date today.",
+        "[00:42] Samir Patel: I will fix the login crash by Friday.",
+        "[00:48] Arjun Mehta: Testing needs one more day after that. I will run the tests on Monday.",
+        "[00:55] Elena Lin: What about the budget for launch ads?",
+        "[01:01] Priya Nair: We have approval for the social campaign, but not for video ads.",
+        "[01:07] Arjun Mehta: Analytics is not set up yet. We won't see sign-ups without it.",
+        "[01:13] Elena Lin: I will ask the data team to add sign-up tracking this week.",
+        "[01:19] Samir Patel: Support should also get a short list of known issues.",
+        "[01:25] Arjun Mehta: I can take that. I will share it on Monday.",
+        "[01:31] Elena Lin: Great. Launch is Tuesday, login crash first. Thanks everyone.",
+    ])
+    resp = client.post(
+        "/api/meetings",
+        json={"title": "Mobile Launch Plan", "transcript_text": transcript},
+    )
+    assert resp.status_code == 201
+    mid = resp.json()["id"]
+
+    cases = [
+        ("What is the new release date?", ("00:36", "00:29")),
+        ("Did they postpone the launch?", ("00:29",)),
+        ("What did Samir promise?", ("00:42", "login crash")),
+        ("Who is handling support?", ("01:19", "01:25", "Arjun Mehta")),
+    ]
+    for question, expected_snippets in cases:
+        res = client.post(f"/api/meetings/{mid}/ask", json={"question": question})
+        assert res.status_code == 200
+        body = res.json()
+        lowered = body["content"].lower()
+        assert "wasn't discussed" not in lowered
+        assert "not discussed" not in lowered
+        assert "closest related lines" in lowered
+        assert len(body["citations"]) >= 1
+        for snippet in expected_snippets:
+            assert snippet.lower() in lowered
+
+    unrelated = client.post(
+        f"/api/meetings/{mid}/ask",
+        json={"question": "What is the office parking fee?"},
+    )
+    assert unrelated.status_code == 200
+    assert "wasn't discussed" in unrelated.json()["content"].lower()
+    assert unrelated.json()["citations"] == []
