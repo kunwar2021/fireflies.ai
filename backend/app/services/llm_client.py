@@ -44,7 +44,6 @@ def call_llm_structured(system_prompt: str, user_prompt: str, response_model: ty
 _FALLBACK_GEMINI_MODELS = (
     "gemini-3.5-flash-lite",
     "gemini-3.8-flash",
-    "gemini-3.6-flash",
 )
 
 
@@ -62,7 +61,7 @@ def _call_gemini(api_key: str, system_prompt: str, user_prompt: str) -> str:
     }
 
     last_exc: httpx.HTTPError | None = None
-    with httpx.Client(timeout=12.0) as client:
+    with httpx.Client(timeout=8.0) as client:
         for model in candidates:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
             try:

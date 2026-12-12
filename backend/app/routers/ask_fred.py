@@ -28,22 +28,21 @@ def ask_fred(
     meeting = load_meeting_or_404(db, meeting_id)
     question = payload.question.strip()
 
+    answer_text, citations = generate_ask_fred_reply(meeting, question)
+
     user_msg = AskFredMessage(
         meeting_id=meeting.id,
         role="user",
         content=question,
         citations=[],
     )
-    db.add(user_msg)
-    db.flush()
-
-    answer_text, citations = generate_ask_fred_reply(meeting, question)
     assistant_msg = AskFredMessage(
         meeting_id=meeting.id,
         role="assistant",
         content=answer_text,
         citations=citations,
     )
+    db.add(user_msg)
     db.add(assistant_msg)
     db.commit()
     db.refresh(assistant_msg)
