@@ -1,4 +1,5 @@
 import json
+import re
 from datetime import datetime, time, timezone
 from pathlib import Path
 from typing import Literal
@@ -282,10 +283,10 @@ def update_meeting(
             and old_title != new_title
             and meeting.summary_overview
         ):
-            meeting.summary_overview = (
-                meeting.summary_overview.replace(f"'{old_title}'", f"'{new_title}'")
-                .replace(f'"{old_title}"', f'"{new_title}"')
-                .replace(old_title, new_title)
+            meeting.summary_overview = re.sub(
+                re.escape(old_title),
+                lambda _: new_title,
+                meeting.summary_overview,
             )
     if payload.channel is not None:
         meeting.channel = payload.channel.strip()

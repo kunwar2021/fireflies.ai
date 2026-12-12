@@ -300,6 +300,14 @@ def test_update_meeting_and_cascade_delete(client: TestClient) -> None:
     assert updated["title"] == "Updated Cascade Meeting"
     assert "Temp Cascade Meeting" not in updated["summary_overview"]
     assert "Updated Cascade Meeting" in updated["summary_overview"]
+
+    prefix_patch = client.patch(
+        f"/api/meetings/{meeting_id}",
+        json={"title": "Updated Cascade Meeting v2"},
+    )
+    assert prefix_patch.status_code == 200
+    assert "Updated Cascade Meeting v2 v2" not in prefix_patch.json()["summary_overview"]
+    assert "Updated Cascade Meeting v2" in prefix_patch.json()["summary_overview"]
     assert updated["channel"] == "Uploads"
     assert [t["name"] for t in updated["tags"]] == ["Verified"]
     p_by_name = {p["name"]: p for p in updated["participants"]}
