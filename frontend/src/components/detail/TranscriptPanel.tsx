@@ -1,6 +1,14 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import {
+  Fragment,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import {
   Bookmark,
   ChevronDown,
@@ -73,6 +81,7 @@ export function TranscriptPanel({
   onDeleteAnnotation,
 }: TranscriptPanelProps) {
   const [searchQuery, setSearchQuery] = useState("");
+  const deferredQuery = useDeferredValue(searchQuery);
   const [matchCursor, setMatchCursor] = useState(0);
   const [selectedSpeaker, setSelectedSpeaker] = useState<string>("ALL");
 
@@ -105,7 +114,7 @@ export function TranscriptPanel({
   }, [segments, selectedSpeaker]);
 
   const matchingIds = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     if (!q) return [];
     return filteredSegments
       .filter(
@@ -114,11 +123,11 @@ export function TranscriptPanel({
           seg.speaker_name.toLowerCase().includes(q)
       )
       .map((seg) => seg.id);
-  }, [filteredSegments, searchQuery]);
+  }, [filteredSegments, deferredQuery]);
 
   useEffect(() => {
     setMatchCursor(0);
-  }, [searchQuery, selectedSpeaker]);
+  }, [deferredQuery, selectedSpeaker]);
 
   useEffect(() => {
     if (matchingIds.length === 0) return;
@@ -270,6 +279,7 @@ export function TranscriptPanel({
                 ref={(el) => {
                   segmentRefs.current[segment.id] = el;
                 }}
+                style={{ contentVisibility: "auto", containIntrinsicSize: "auto 88px" }}
                 className={cn(
                   "p-4 transition-colors group",
                   isActive
@@ -356,7 +366,7 @@ export function TranscriptPanel({
                 </div>
 
                 <p className="text-[13.5px] text-slate-800 dark:text-slate-200 leading-relaxed pl-8">
-                  <HighlightMatches text={segment.text} query={searchQuery} />
+                  <HighlightMatches text={segment.text} query={deferredQuery} />
                 </p>
 
                 {segment.annotations.length > 0 && (

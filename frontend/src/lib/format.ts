@@ -19,7 +19,13 @@ export function formatTimestamp(seconds: number): string {
 
 export function formatDurationBadge(seconds: number): string {
   const safe = Math.max(0, Math.round(seconds));
-  const mins = Math.max(1, Math.round(safe / 60));
+  if (safe === 0) {
+    return "0m";
+  }
+  if (safe < 60) {
+    return `${safe}s`;
+  }
+  const mins = Math.round(safe / 60);
   if (mins < 60) {
     return `${mins}m`;
   }

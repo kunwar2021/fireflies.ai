@@ -90,7 +90,7 @@ export function AudioPlayerBar({ audio, chapters }: AudioPlayerBarProps) {
         </button>
       </div>
 
-      <div className="order-3 sm:order-none w-full sm:w-auto sm:flex-1 min-w-[140px] grid grid-cols-[repeat(44,minmax(2px,1fr))] items-center gap-[2px] sm:gap-[2.5px] h-8 sm:h-9 overflow-hidden select-none">
+      <div className="order-3 sm:order-none w-full sm:w-auto sm:flex-1 min-w-0 grid grid-cols-[repeat(44,minmax(0,1fr))] items-center gap-[1.5px] md:gap-[2px] lg:gap-[2.5px] h-8 sm:h-9 overflow-hidden select-none">
         {WAVEFORM_HEIGHTS.map((height, idx) => {
           const isPlayed = idx < playedBars;
           const isChapter = chapterBarIndices.has(idx);

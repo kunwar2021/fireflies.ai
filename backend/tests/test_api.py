@@ -298,6 +298,8 @@ def test_update_meeting_and_cascade_delete(client: TestClient) -> None:
     assert patch_resp.status_code == 200
     updated = patch_resp.json()
     assert updated["title"] == "Updated Cascade Meeting"
+    assert "Temp Cascade Meeting" not in updated["summary_overview"]
+    assert "Updated Cascade Meeting" in updated["summary_overview"]
     assert updated["channel"] == "Uploads"
     assert [t["name"] for t in updated["tags"]] == ["Verified"]
     p_by_name = {p["name"]: p for p in updated["participants"]}

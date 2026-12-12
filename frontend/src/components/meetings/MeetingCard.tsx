@@ -47,8 +47,12 @@ export function MeetingCard({
 
         <div className="flex items-center gap-3 text-[13px] text-slate-500 dark:text-slate-400 flex-wrap">
           <span>{formatMeetingDate(meeting.meeting_date)}</span>
-          <span className="text-slate-300 dark:text-slate-700">|</span>
-          <div className="flex items-center gap-2">
+          {meeting.speaker_count > 0 && (
+            <span className="hidden sm:inline text-slate-300 dark:text-slate-700">
+              •
+            </span>
+          )}
+          <div className="flex items-center gap-2 shrink-0">
             <div className="flex -space-x-1.5">
               {visibleParticipants.map((p) => (
                 <span

@@ -25,10 +25,7 @@ export function CreateMeetingModal() {
   const [manualTranscript, setManualTranscript] = useState("");
   const [title, setTitle] = useState("");
   const [channel, setChannel] = useState<string>("My Meetings");
-  const [participants, setParticipants] = useState<string[]>([
-    "Elena Lin",
-    "Samir Patel",
-  ]);
+  const [participants, setParticipants] = useState<string[]>([]);
   const [participantInput, setParticipantInput] = useState("");
   const [tags, setTags] = useState<string[]>(["Product"]);
   const [tagInput, setTagInput] = useState("");
@@ -46,7 +43,7 @@ export function CreateMeetingModal() {
     setManualTranscript("");
     setTitle("");
     setChannel("My Meetings");
-    setParticipants(["Elena Lin", "Samir Patel"]);
+    setParticipants([]);
     setParticipantInput("");
     setTags(["Product"]);
     setTagInput("");

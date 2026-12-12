@@ -273,7 +273,20 @@ def update_meeting(
     meeting = load_meeting_or_404(db, meeting_id)
 
     if payload.title is not None:
-        meeting.title = payload.title.strip()
+        old_title = meeting.title
+        new_title = payload.title.strip()
+        meeting.title = new_title
+        if (
+            payload.summary_overview is None
+            and old_title
+            and old_title != new_title
+            and meeting.summary_overview
+        ):
+            meeting.summary_overview = (
+                meeting.summary_overview.replace(f"'{old_title}'", f"'{new_title}'")
+                .replace(f'"{old_title}"', f'"{new_title}"')
+                .replace(old_title, new_title)
+            )
     if payload.channel is not None:
         meeting.channel = payload.channel.strip()
     if payload.meeting_date is not None:
