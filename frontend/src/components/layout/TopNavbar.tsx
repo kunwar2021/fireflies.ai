@@ -87,7 +87,7 @@ export function TopNavbar() {
         <button
           type="button"
           onClick={() => openSearch()}
-          className="relative w-full max-w-md h-9 pl-9 pr-14 bg-slate-50 dark:bg-[#18181B] border border-slate-200 dark:border-[#2A2A32] hover:border-[#7A5AF8]/60 rounded-lg text-[12.5px] text-slate-500 dark:text-zinc-400 flex items-center text-left transition-all"
+          className="relative w-full max-w-lg h-9 pl-9 pr-14 bg-slate-50 dark:bg-[#18181B] border border-slate-200 dark:border-[#2A2A32] hover:border-[#7A5AF8]/60 rounded-lg text-[12.5px] text-slate-500 dark:text-zinc-400 flex items-center text-left transition-all"
         >
           <Search className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
           <span className="truncate">

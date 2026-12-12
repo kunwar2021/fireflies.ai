@@ -377,7 +377,7 @@ export function SummaryPanel({
                           )}
                         </div>
                       </div>
-                      <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                      <div className="flex items-center gap-0.5 opacity-75 sm:opacity-45 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity shrink-0">
                         <button
                           type="button"
                           onClick={() => startEdit(item)}

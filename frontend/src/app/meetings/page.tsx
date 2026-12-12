@@ -173,7 +173,7 @@ function MeetingsLibraryContent() {
 
           <div
             role="tablist"
-            className="flex items-center gap-1 bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-[#2E2356] p-1 rounded-xl w-fit"
+            className="flex items-center gap-1 bg-white dark:bg-[#18181B] border border-slate-200 dark:border-[#27272E] p-1 rounded-xl w-fit"
           >
             {CHANNELS.map((ch) => {
               const active = channel === ch;
@@ -208,11 +208,11 @@ function MeetingsLibraryContent() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Filter by title or transcript..."
-                  className="h-8 w-56 pl-8 pr-3 bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7A5AF8]"
+                  className="h-8 w-44 sm:w-48 xl:w-56 pl-8 pr-3 bg-white dark:bg-[#18181B] border border-slate-200 dark:border-[#27272E] rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7A5AF8]"
                 />
               </div>
 
-              <label className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-slate-700 rounded-xl text-[12px] font-medium text-slate-700 dark:text-slate-200">
+              <label className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-white dark:bg-[#18181B] border border-slate-200 dark:border-[#27272E] rounded-xl text-[12px] font-medium text-slate-700 dark:text-slate-200">
                 <Calendar className="w-3.5 h-3.5 text-slate-400" />
                 <select
                   aria-label="Filter by date"
@@ -220,19 +220,19 @@ function MeetingsLibraryContent() {
                   onChange={(e) => setDatePreset(e.target.value as DatePreset)}
                   className="bg-transparent focus:outline-none cursor-pointer"
                 >
-                  <option value="all" className="dark:bg-[#1A1138]">
+                  <option value="all" className="dark:bg-[#18181B]">
                     Date: All time
                   </option>
-                  <option value="7d" className="dark:bg-[#1A1138]">
+                  <option value="7d" className="dark:bg-[#18181B]">
                     Last 7 days
                   </option>
-                  <option value="30d" className="dark:bg-[#1A1138]">
+                  <option value="30d" className="dark:bg-[#18181B]">
                     Last 30 days
                   </option>
                 </select>
               </label>
 
-              <label className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-slate-700 rounded-xl text-[12px] font-medium text-slate-700 dark:text-slate-200">
+              <label className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-white dark:bg-[#18181B] border border-slate-200 dark:border-[#27272E] rounded-xl text-[12px] font-medium text-slate-700 dark:text-slate-200">
                 <Users className="w-3.5 h-3.5 text-slate-400" />
                 <select
                   aria-label="Filter by participant"
@@ -240,14 +240,14 @@ function MeetingsLibraryContent() {
                   onChange={(e) => setParticipantFilter(e.target.value)}
                   className="bg-transparent focus:outline-none cursor-pointer max-w-[140px]"
                 >
-                  <option value="" className="dark:bg-[#1A1138]">
+                  <option value="" className="dark:bg-[#18181B]">
                     All participants
                   </option>
                   {participantOptions.map((name) => (
                     <option
                       key={name}
                       value={name}
-                      className="dark:bg-[#1A1138]"
+                      className="dark:bg-[#18181B]"
                     >
                       {name}
                     </option>
@@ -256,7 +256,7 @@ function MeetingsLibraryContent() {
               </label>
             </div>
 
-            <label className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-slate-700 rounded-xl text-[12px] font-medium text-slate-700 dark:text-slate-200">
+            <label className="inline-flex items-center gap-1.5 h-8 px-2.5 bg-white dark:bg-[#18181B] border border-slate-200 dark:border-[#27272E] rounded-xl text-[12px] font-medium text-slate-700 dark:text-slate-200 shrink-0">
               <SlidersHorizontal className="w-3.5 h-3.5 text-slate-400" />
               <select
                 aria-label="Sort meetings"
@@ -264,13 +264,13 @@ function MeetingsLibraryContent() {
                 onChange={(e) => setSort(e.target.value as MeetingSort)}
                 className="bg-transparent focus:outline-none cursor-pointer"
               >
-                <option value="recent" className="dark:bg-[#1A1138]">
+                <option value="recent" className="dark:bg-[#18181B]">
                   Sort: Most Recent
                 </option>
-                <option value="oldest" className="dark:bg-[#1A1138]">
+                <option value="oldest" className="dark:bg-[#18181B]">
                   Sort: Oldest First
                 </option>
-                <option value="duration" className="dark:bg-[#1A1138]">
+                <option value="duration" className="dark:bg-[#18181B]">
                   Sort: Longest Duration
                 </option>
               </select>
