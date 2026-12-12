@@ -126,8 +126,8 @@ export function SummaryPanel({
     SENTIMENT_STYLES[meeting.sentiment.toLowerCase()] || SENTIMENT_STYLES.neutral;
 
   return (
-    <section className="bg-white dark:bg-[#18181B] border border-slate-200 dark:border-[#27272E] rounded-xl flex flex-col min-h-0 overflow-hidden h-full">
-      <div className="flex items-center gap-1.5 px-3.5 pt-3 pb-2.5 border-b border-slate-200 dark:border-[#27272E] shrink-0 overflow-x-auto no-print">
+    <section className="bg-white dark:bg-[#18181B] border border-slate-200 dark:border-[#27272E] rounded-xl flex flex-col min-w-0 max-w-full min-h-0 overflow-hidden h-full">
+      <div className="flex flex-wrap sm:flex-nowrap items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 pt-3 pb-2.5 border-b border-slate-200 dark:border-[#27272E] shrink-0 overflow-x-auto no-print">
         {(
           [
             { id: "summary", label: "AI Summary" },
@@ -143,7 +143,7 @@ export function SummaryPanel({
               type="button"
               onClick={() => jumpToSection(tab.id)}
               className={cn(
-                "h-7 px-2.5 rounded-lg text-[12px] font-medium whitespace-nowrap shrink-0 transition-colors",
+                "h-7 px-2 sm:px-2.5 rounded-lg text-[11.5px] sm:text-[12px] font-medium whitespace-nowrap shrink-0 transition-colors",
                 active
                   ? "bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#6938EF] dark:text-[#DDD6FE] font-semibold"
                   : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"

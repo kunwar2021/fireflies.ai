@@ -76,21 +76,42 @@ export function CreateMeetingModal() {
     setTagInput("");
   };
 
+  const applySelectedFile = (file: File | null) => {
+    if (!file) {
+      setSelectedFile(null);
+      return;
+    }
+    const ext = file.name.includes(".")
+      ? `.${file.name.split(".").pop()?.toLowerCase() ?? ""}`
+      : "";
+    if (![".txt", ".vtt", ".srt", ".json"].includes(ext)) {
+      setSelectedFile(null);
+      setError("Unsupported file type. Upload a .txt, .vtt, .srt, or .json transcript.");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setSelectedFile(null);
+      setError("Transcript file exceeds the 5 MB size limit.");
+      return;
+    }
+    setSelectedFile(file);
+    if (!title.trim()) {
+      setTitle(
+        file.name
+          .replace(/\.[^.]+$/, "")
+          .replace(/[-_]+/g, " ")
+          .trim()
+      );
+    }
+    setError(null);
+  };
+
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     setIsDragging(false);
-    const file = e.dataTransfer.files?.[0];
+    const file = e.dataTransfer.files?.[0] ?? null;
     if (file) {
-      setSelectedFile(file);
-      if (!title.trim()) {
-        setTitle(
-          file.name
-            .replace(/\.[^.]+$/, "")
-            .replace(/[-_]+/g, " ")
-            .trim()
-        );
-      }
-      setError(null);
+      applySelectedFile(file);
     }
   };
 
@@ -254,16 +275,8 @@ export function CreateMeetingModal() {
                   className="hidden"
                   onChange={(e) => {
                     const file = e.target.files?.[0] ?? null;
-                    setSelectedFile(file);
-                    if (file && !title.trim()) {
-                      setTitle(
-                        file.name
-                          .replace(/\.[^.]+$/, "")
-                          .replace(/[-_]+/g, " ")
-                          .trim()
-                      );
-                    }
-                    setError(null);
+                    applySelectedFile(file);
+                    e.target.value = "";
                   }}
                 />
                 <div className="w-10 h-10 rounded-xl bg-[#EDE9FE] dark:bg-[#7A5AF8]/20 text-[#7A5AF8] dark:text-[#C4B5FD] flex items-center justify-center">

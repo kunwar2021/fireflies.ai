@@ -196,8 +196,31 @@ async def upload_meeting(
 
     if file is not None and file.filename:
         filename = file.filename
+        suffix = f".{filename.rsplit('.', 1)[1].lower()}" if "." in filename else ""
+        if suffix not in {".txt", ".vtt", ".srt", ".json"}:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Unsupported file type. Upload a .txt, .vtt, .srt, or .json transcript.",
+            )
+
         raw_bytes = await file.read()
-        decoded = raw_bytes.decode("utf-8", errors="replace").strip()
+        if len(raw_bytes) > 5 * 1024 * 1024:
+            raise HTTPException(
+                status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+                detail="Transcript file exceeds the 5 MB limit.",
+            )
+        if b"\x00" in raw_bytes:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="File must be valid UTF-8 text (.txt, .vtt, .srt, or .json).",
+            )
+        try:
+            decoded = raw_bytes.decode("utf-8").strip()
+        except UnicodeDecodeError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="File must be valid UTF-8 text (.txt, .vtt, .srt, or .json).",
+            ) from exc
         if decoded:
             raw_content = decoded
 

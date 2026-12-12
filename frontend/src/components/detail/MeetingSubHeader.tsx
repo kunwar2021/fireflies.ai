@@ -110,14 +110,14 @@ export function MeetingSubHeader({
                   setEditingTitle(false);
                 }
               }}
-              className="text-[19px] sm:text-[21px] font-semibold text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-[#111113] border border-[#7A5AF8] rounded-lg px-2 py-0.5 focus:outline-none min-w-[260px]"
+              className="text-[19px] sm:text-[21px] font-semibold text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-[#111113] border border-[#7A5AF8] rounded-lg px-2 py-0.5 focus:outline-none w-full sm:w-auto sm:min-w-[260px] max-w-full"
             />
           ) : (
             <button
               type="button"
               onClick={() => setEditingTitle(true)}
               title="Click to rename meeting"
-              className="text-left text-[19px] sm:text-[21px] font-semibold text-slate-900 dark:text-slate-100 hover:text-[#7A5AF8] dark:hover:text-[#C4B5FD] transition-colors truncate max-w-xl"
+              className="text-left text-[19px] sm:text-[21px] font-semibold text-slate-900 dark:text-slate-100 hover:text-[#7A5AF8] dark:hover:text-[#C4B5FD] transition-colors truncate max-w-full sm:max-w-xl"
             >
               {meeting.title}
             </button>
@@ -164,8 +164,8 @@ export function MeetingSubHeader({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0 flex-wrap">
-          <div className="inline-flex items-center bg-slate-100 dark:bg-[#111113] p-0.5 rounded-xl border border-slate-200 dark:border-[#27272E]">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 max-w-full flex-wrap">
+          <div className="inline-flex items-center max-w-full overflow-x-auto bg-slate-100 dark:bg-[#111113] p-0.5 rounded-xl border border-slate-200 dark:border-[#27272E]">
             {(
               [
                 { key: "summary", label: "Summary" },
@@ -180,7 +180,7 @@ export function MeetingSubHeader({
                   type="button"
                   onClick={() => onTogglePanel(item.key)}
                   className={cn(
-                    "h-7 px-2.5 rounded-lg text-[12px] font-medium transition-colors",
+                    "h-7 px-2 sm:px-2.5 rounded-lg text-[11.5px] sm:text-[12px] font-medium whitespace-nowrap transition-colors",
                     active
                       ? "bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#6938EF] dark:text-[#DDD6FE] font-semibold"
                       : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"

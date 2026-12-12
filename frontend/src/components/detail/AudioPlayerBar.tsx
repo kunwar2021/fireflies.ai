@@ -56,7 +56,7 @@ export function AudioPlayerBar({ audio, chapters }: AudioPlayerBarProps) {
   }, [chapters, audio.duration]);
 
   return (
-    <footer className="h-[72px] shrink-0 bg-white dark:bg-[#18181B] border-t border-slate-200 dark:border-[#27272E] px-4 sm:px-6 flex items-center justify-between gap-4 sm:gap-6 no-print">
+    <footer className="min-h-[72px] sm:h-[72px] shrink-0 bg-white dark:bg-[#18181B] border-t border-slate-200 dark:border-[#27272E] px-3 sm:px-5 py-2 sm:py-0 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4 no-print">
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button
           type="button"
@@ -90,7 +90,7 @@ export function AudioPlayerBar({ audio, chapters }: AudioPlayerBarProps) {
         </button>
       </div>
 
-      <div className="flex-1 grid grid-cols-[repeat(44,minmax(0,1fr))] items-center gap-[2px] sm:gap-[3px] h-9 min-w-0 overflow-hidden select-none">
+      <div className="order-3 sm:order-none w-full sm:w-auto sm:flex-1 min-w-[140px] grid grid-cols-[repeat(44,minmax(2px,1fr))] items-center gap-[2px] sm:gap-[2.5px] h-8 sm:h-9 overflow-hidden select-none">
         {WAVEFORM_HEIGHTS.map((height, idx) => {
           const isPlayed = idx < playedBars;
           const isChapter = chapterBarIndices.has(idx);

@@ -560,3 +560,21 @@ def test_utc_datetimes_and_gemini_model_setting(client: TestClient, monkeypatch:
     assert "next Tuesday" in out
     assert "models/gemini-3.8-flash:generateContent" in captured_urls[0]
     config.get_settings.cache_clear()
+
+
+def test_upload_rejects_bad_extension_and_binary_file(client: TestClient) -> None:
+    bad_ext = client.post(
+        "/api/meetings/upload",
+        data={"title": "Bad PDF Upload"},
+        files={"file": ("notes.pdf", b"%PDF-1.4 sample content", "application/pdf")},
+    )
+    assert bad_ext.status_code == 400
+    assert "Unsupported file type" in bad_ext.json()["detail"]
+
+    bad_utf8 = client.post(
+        "/api/meetings/upload",
+        data={"title": "Invalid UTF8 Upload"},
+        files={"file": ("broken.txt", b"\xff\xfe\x00\x01binary", "text/plain")},
+    )
+    assert bad_utf8.status_code == 400
+    assert "UTF-8" in bad_utf8.json()["detail"]

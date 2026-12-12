@@ -307,10 +307,10 @@ export function TranscriptPanel({
 
                   <div
                     className={cn(
-                      "flex items-center gap-1 transition-opacity no-print",
+                      "flex items-center gap-1 transition-opacity no-print shrink-0",
                       segment.is_highlighted || composerSegmentId === segment.id
                         ? "opacity-100"
-                        : "opacity-0 group-hover:opacity-100"
+                        : "opacity-75 sm:opacity-45 group-hover:opacity-100 group-focus-within:opacity-100"
                     )}
                   >
                     <button
