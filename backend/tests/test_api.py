@@ -578,3 +578,19 @@ def test_upload_rejects_bad_extension_and_binary_file(client: TestClient) -> Non
     )
     assert bad_utf8.status_code == 400
     assert "UTF-8" in bad_utf8.json()["detail"]
+
+
+def test_ask_fred_temporal_schedule_query(client: TestClient) -> None:
+    meetings = client.get("/api/meetings", params={"q": "Q4 Product Roadmap Sync"}).json()
+    assert meetings
+    q4_id = meetings[0]["id"]
+
+    res = client.post(
+        f"/api/meetings/{q4_id}/ask",
+        json={"question": "When was SCIM scheduled?"},
+    )
+    assert res.status_code == 200
+    data = res.json()
+    assert "wasn't discussed" not in data["content"].lower()
+    assert "november" in data["content"].lower()
+    assert len(data["citations"]) >= 1

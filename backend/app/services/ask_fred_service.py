@@ -18,10 +18,11 @@ _STOPWORDS = {
 }
 
 _INTENT_META_TOKENS = {
-    "action", "agree", "agreed", "approved", "blocker", "blockers", "concluded",
-    "decide", "decided", "decision", "decisions", "discuss", "discussed",
-    "item", "items", "meeting", "problem", "problems", "risk", "risks",
-    "summarize", "summary", "task", "tasks",
+    "action", "agree", "agreed", "approved", "assign", "assigned", "blocker", "blockers",
+    "concluded", "cover", "date", "deadline", "decide", "decided", "decision", "decisions",
+    "discuss", "discussed", "happen", "item", "items", "meeting", "mention", "owner",
+    "plan", "planned", "problem", "problems", "respons", "responsible", "risk", "risks",
+    "schedul", "schedule", "status", "summarize", "summary", "task", "tasks", "timeline",
 }
 
 _DECISION_CUES = ("decided", "decision", "agree", "agreed", "approved", "confirm", "confirmed", "going with", "let's go", "settled on", "ship")
@@ -277,7 +278,11 @@ def _answer_deterministic(meeting: Meeting, question: str) -> tuple[str, list[di
         "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
         "today", "tomorrow", "next week", "october", "november", "december", "move", "date",
     )
-    active_cues = when_cues if any(w in q_lower for w in ("when", "date", "deadline", "day", "time")) else ()
+    active_cues = (
+        when_cues
+        if any(w in q_lower for w in ("when", "date", "deadline", "day", "time", "schedule", "timeline"))
+        else ()
+    )
     ranked = _score_segments(question, segments, active_cues)
     selected = [seg for score, seg in ranked if score > 0][:3]
     if not selected:

@@ -15,7 +15,7 @@ A full-stack meeting assistant web app inspired by **Fireflies.ai**, built with 
 | **Frontend** | Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Lucide React |
 | **Backend** | Python 3.11, FastAPI, SQLAlchemy 2.0, Pydantic v2, Uvicorn |
 | **Database** | SQLite (`fireflies.db`) with `PRAGMA foreign_keys=ON` enforced per connection |
-| **Testing** | Pytest (13 tests), FastAPI TestClient / HTTPX, TypeScript (`tsc --noEmit`), ESLint |
+| **Testing** | Pytest (14 tests), FastAPI TestClient / HTTPX, TypeScript (`tsc --noEmit`), ESLint |
 
 ---
 
