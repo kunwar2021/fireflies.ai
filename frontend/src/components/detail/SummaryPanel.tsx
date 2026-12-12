@@ -126,8 +126,8 @@ export function SummaryPanel({
     SENTIMENT_STYLES[meeting.sentiment.toLowerCase()] || SENTIMENT_STYLES.neutral;
 
   return (
-    <section className="bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-[#2E2356] rounded-xl flex flex-col min-h-0 overflow-hidden h-full">
-      <div className="flex items-center gap-1.5 px-3.5 pt-3 pb-2.5 border-b border-slate-200 dark:border-[#2E2356] shrink-0 overflow-x-auto no-print">
+    <section className="bg-white dark:bg-[#18181B] border border-slate-200 dark:border-[#27272E] rounded-xl flex flex-col min-h-0 overflow-hidden h-full">
+      <div className="flex items-center gap-1.5 px-3.5 pt-3 pb-2.5 border-b border-slate-200 dark:border-[#27272E] shrink-0 overflow-x-auto no-print">
         {(
           [
             { id: "summary", label: "AI Summary" },
@@ -190,7 +190,7 @@ export function SummaryPanel({
 
         <div
           ref={chaptersRef}
-          className="pt-4 border-t border-slate-200 dark:border-[#2E2356] space-y-2.5"
+          className="pt-4 border-t border-slate-200 dark:border-[#27272E] space-y-2.5"
         >
           <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
             Key Topics &amp; Chapters
@@ -212,7 +212,7 @@ export function SummaryPanel({
                       "w-full text-left px-3 py-2.5 rounded-xl border transition-colors flex flex-col gap-1",
                       isActive
                         ? "bg-[#EDE9FE]/60 dark:bg-[#7A5AF8]/20 border-[#7A5AF8]/40"
-                        : "bg-slate-50/70 dark:bg-[#100730] border-slate-200 dark:border-[#2E2356] hover:bg-[#EDE9FE]/40 dark:hover:bg-[#7A5AF8]/10"
+                        : "bg-slate-50/70 dark:bg-[#111113] border-slate-200 dark:border-[#27272E] hover:bg-[#EDE9FE]/40 dark:hover:bg-[#7A5AF8]/10"
                     )}
                   >
                     <div className="flex items-center justify-between gap-2 w-full">
@@ -251,7 +251,7 @@ export function SummaryPanel({
 
         <div
           ref={actionsRef}
-          className="pt-4 border-t border-slate-200 dark:border-[#2E2356] space-y-3"
+          className="pt-4 border-t border-slate-200 dark:border-[#27272E] space-y-3"
         >
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
@@ -271,8 +271,8 @@ export function SummaryPanel({
                   className={cn(
                     "p-2.5 rounded-xl border transition-colors",
                     item.is_completed
-                      ? "border-slate-200 dark:border-[#2E2356] bg-slate-50/70 dark:bg-[#100730]/60"
-                      : "border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#100730]"
+                      ? "border-slate-200 dark:border-[#27272E] bg-slate-50/70 dark:bg-[#111113]/60"
+                      : "border-slate-200 dark:border-[#27272E] bg-white dark:bg-[#111113]"
                   )}
                 >
                   {isEditing ? (
@@ -281,7 +281,7 @@ export function SummaryPanel({
                         type="text"
                         value={editDesc}
                         onChange={(e) => setEditDesc(e.target.value)}
-                        className="w-full h-8 px-2.5 rounded-lg border border-[#7A5AF8] bg-white dark:bg-[#1A1138] text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none"
+                        className="w-full h-8 px-2.5 rounded-lg border border-[#7A5AF8] bg-white dark:bg-[#18181B] text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none"
                       />
                       <div className="flex items-center gap-2 flex-wrap">
                         <input
@@ -289,14 +289,14 @@ export function SummaryPanel({
                           value={editAssignee}
                           onChange={(e) => setEditAssignee(e.target.value)}
                           placeholder="Assignee"
-                          className="flex-1 min-w-[90px] h-7 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1A1138] text-[12px] text-slate-900 dark:text-slate-100 focus:outline-none"
+                          className="flex-1 min-w-[90px] h-7 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#18181B] text-[12px] text-slate-900 dark:text-slate-100 focus:outline-none"
                         />
                         <select
                           value={editPriority}
                           onChange={(e) =>
                             setEditPriority(e.target.value as Priority)
                           }
-                          className="h-7 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1A1138] text-[12px] text-slate-700 dark:text-slate-200"
+                          className="h-7 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#18181B] text-[12px] text-slate-700 dark:text-slate-200"
                         >
                           <option value="low">Low</option>
                           <option value="medium">Medium</option>
@@ -409,7 +409,7 @@ export function SummaryPanel({
                 value={newDesc}
                 onChange={(e) => setNewDesc(e.target.value)}
                 placeholder="+ Add action item"
-                className="flex-1 h-8 px-3 bg-white dark:bg-[#100730] border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7A5AF8]"
+                className="flex-1 h-8 px-3 bg-white dark:bg-[#111113] border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7A5AF8]"
               />
               <button
                 type="submit"
@@ -428,12 +428,12 @@ export function SummaryPanel({
                   value={newAssignee}
                   onChange={(e) => setNewAssignee(e.target.value)}
                   placeholder="Assignee (optional)"
-                  className="flex-1 h-7 px-2.5 bg-white dark:bg-[#100730] border border-slate-200 dark:border-slate-700 rounded-lg text-[12px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7A5AF8]"
+                  className="flex-1 h-7 px-2.5 bg-white dark:bg-[#111113] border border-slate-200 dark:border-slate-700 rounded-lg text-[12px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7A5AF8]"
                 />
                 <select
                   value={newPriority}
                   onChange={(e) => setNewPriority(e.target.value as Priority)}
-                  className="h-7 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] text-[12px] text-slate-700 dark:text-slate-200"
+                  className="h-7 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111113] text-[12px] text-slate-700 dark:text-slate-200"
                 >
                   <option value="low">Low priority</option>
                   <option value="medium">Medium priority</option>
@@ -446,7 +446,7 @@ export function SummaryPanel({
 
         <div
           ref={speakersRef}
-          className="pt-4 border-t border-slate-200 dark:border-[#2E2356] space-y-3"
+          className="pt-4 border-t border-slate-200 dark:border-[#27272E] space-y-3"
         >
           <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
             Speaker Talk-Time

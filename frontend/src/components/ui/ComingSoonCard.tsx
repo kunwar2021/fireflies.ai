@@ -18,7 +18,7 @@ export function ComingSoonCard({
   onNotify,
 }: ComingSoonCardProps) {
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-[#2E2356] bg-white dark:bg-[#1A1138] p-5 flex flex-col justify-between gap-4 hover:border-[#7A5AF8]/40 transition-colors">
+    <div className="rounded-xl border border-slate-200 dark:border-[#27272E] bg-white dark:bg-[#18181B] p-5 flex flex-col justify-between gap-4 hover:border-[#7A5AF8]/40 transition-colors">
       <div className="space-y-3">
         <div className="flex items-start justify-between gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#EDE9FE] dark:bg-[#7A5AF8]/20 text-[#7A5AF8] dark:text-[#C4B5FD] flex items-center justify-center shrink-0">

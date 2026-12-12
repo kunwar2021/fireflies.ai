@@ -61,8 +61,8 @@ export function AskFredPanel({
   };
 
   return (
-    <section className="bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-[#2E2356] rounded-xl flex flex-col min-h-0 overflow-hidden h-full">
-      <div className="px-4 py-3 border-b border-slate-200 dark:border-[#2E2356] flex items-center justify-between shrink-0">
+    <section className="bg-white dark:bg-[#18181B] border border-slate-200 dark:border-[#27272E] rounded-xl flex flex-col min-h-0 overflow-hidden h-full">
+      <div className="px-4 py-3 border-b border-slate-200 dark:border-[#27272E] flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2">
           <div className="w-6 h-6 rounded-lg bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#7A5AF8] dark:text-[#C4B5FD] flex items-center justify-center">
             <MessageSquareText className="w-3.5 h-3.5" />
@@ -76,14 +76,14 @@ export function AskFredPanel({
         </span>
       </div>
 
-      <div className="px-3.5 py-2.5 border-b border-slate-200 dark:border-[#2E2356] flex flex-wrap gap-1.5 shrink-0 no-print">
+      <div className="px-3.5 py-2.5 border-b border-slate-200 dark:border-[#27272E] flex flex-wrap gap-1.5 shrink-0 no-print">
         {QUICK_PROMPTS.map((prompt) => (
           <button
             key={prompt}
             type="button"
             disabled={loading}
             onClick={() => void submitQuestion(prompt)}
-            className="h-7 px-2.5 rounded-full bg-slate-50 dark:bg-[#100730] hover:bg-[#EDE9FE] dark:hover:bg-[#7A5AF8]/20 hover:text-[#6938EF] dark:hover:text-[#DDD6FE] border border-slate-200 dark:border-slate-700 text-[11.5px] font-medium text-slate-700 dark:text-slate-300 transition-colors disabled:opacity-50"
+            className="h-7 px-2.5 rounded-full bg-slate-50 dark:bg-[#111113] hover:bg-[#EDE9FE] dark:hover:bg-[#7A5AF8]/20 hover:text-[#6938EF] dark:hover:text-[#DDD6FE] border border-slate-200 dark:border-slate-700 text-[11.5px] font-medium text-slate-700 dark:text-slate-300 transition-colors disabled:opacity-50"
           >
             {prompt}
           </button>
@@ -114,7 +114,7 @@ export function AskFredPanel({
             </div>
           ) : (
             <div key={msg.id} className="flex justify-start">
-              <div className="bg-slate-50 dark:bg-[#100730] border border-slate-200 dark:border-[#2E2356] text-slate-800 dark:text-slate-200 rounded-xl rounded-tl-sm px-3 py-2.5 text-[13px] space-y-2 max-w-[96%]">
+              <div className="bg-slate-50 dark:bg-[#111113] border border-slate-200 dark:border-[#27272E] text-slate-800 dark:text-slate-200 rounded-xl rounded-tl-sm px-3 py-2.5 text-[13px] space-y-2 max-w-[96%]">
                 <p className="leading-relaxed whitespace-pre-wrap">
                   {renderBoldMarkdown(msg.content)}
                 </p>
@@ -151,7 +151,7 @@ export function AskFredPanel({
 
         {loading && (
           <div className="flex justify-start">
-            <div className="bg-slate-50 dark:bg-[#100730] border border-slate-200 dark:border-[#2E2356] rounded-xl px-3 py-2 text-[12.5px] text-slate-500 dark:text-slate-400 inline-flex items-center gap-2">
+            <div className="bg-slate-50 dark:bg-[#111113] border border-slate-200 dark:border-[#27272E] rounded-xl px-3 py-2 text-[12.5px] text-slate-500 dark:text-slate-400 inline-flex items-center gap-2">
               <Loader2 className="w-3.5 h-3.5 animate-spin text-[#7A5AF8]" />
               <span>Analyzing transcript...</span>
             </div>
@@ -161,7 +161,7 @@ export function AskFredPanel({
 
       <form
         onSubmit={handleSubmit}
-        className="p-3 border-t border-slate-200 dark:border-[#2E2356] shrink-0 no-print"
+        className="p-3 border-t border-slate-200 dark:border-[#27272E] shrink-0 no-print"
       >
         <div className="relative">
           <input
@@ -169,7 +169,7 @@ export function AskFredPanel({
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="Ask anything about this meeting..."
-            className="w-full h-9 pl-3 pr-10 bg-white dark:bg-[#100730] border border-slate-200 dark:border-slate-700 rounded-xl text-[13px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7A5AF8]"
+            className="w-full h-9 pl-3 pr-10 bg-white dark:bg-[#111113] border border-slate-200 dark:border-slate-700 rounded-xl text-[13px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7A5AF8]"
           />
           <button
             type="submit"

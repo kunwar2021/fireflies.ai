@@ -31,7 +31,7 @@ export function MeetingCard({
       : meeting.action_items_count;
 
   return (
-    <article className="bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-[#2E2356] rounded-xl p-4 hover:border-[#7A5AF8]/40 hover:bg-slate-50/70 dark:hover:bg-[#21183E] transition-all flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <article className="bg-white dark:bg-[#18181B] border border-slate-200 dark:border-[#27272E] rounded-xl p-4 hover:border-[#7A5AF8]/40 hover:bg-slate-50/70 dark:hover:bg-[#202026] transition-all flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       <Link
         href={`/meetings/${meeting.id}`}
         className="flex flex-col gap-1.5 min-w-0 flex-1 group"
@@ -57,13 +57,13 @@ export function MeetingCard({
                   style={{
                     backgroundColor: getSpeakerColor(p.name, p.avatar_color),
                   }}
-                  className="w-6 h-6 rounded-full text-white text-[10px] font-semibold flex items-center justify-center ring-2 ring-white dark:ring-[#1A1138]"
+                  className="w-6 h-6 rounded-full text-white text-[10px] font-semibold flex items-center justify-center ring-2 ring-white dark:ring-[#18181B]"
                 >
                   {getInitials(p.name)}
                 </span>
               ))}
               {overflowCount > 0 && (
-                <span className="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] font-semibold flex items-center justify-center ring-2 ring-white dark:ring-[#1A1138]">
+                <span className="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] font-semibold flex items-center justify-center ring-2 ring-white dark:ring-[#18181B]">
                   +{overflowCount}
                 </span>
               )}
@@ -80,7 +80,7 @@ export function MeetingCard({
         {meeting.tags.map((tag) => (
           <span
             key={tag.id}
-            className="px-2.5 py-1 rounded-full bg-slate-50 dark:bg-[#100730] border border-slate-200 dark:border-slate-700 text-[12px] font-medium text-slate-600 dark:text-slate-300"
+            className="px-2.5 py-1 rounded-full bg-slate-50 dark:bg-[#111113] border border-slate-200 dark:border-slate-700 text-[12px] font-medium text-slate-600 dark:text-slate-300"
           >
             {tag.name}
           </span>
@@ -93,7 +93,7 @@ export function MeetingCard({
           </span>
         </span>
 
-        <div className="flex items-center gap-1 pl-2 border-l border-slate-200 dark:border-[#2E2356]">
+        <div className="flex items-center gap-1 pl-2 border-l border-slate-200 dark:border-[#27272E]">
           <button
             type="button"
             onClick={() => onEdit(meeting)}

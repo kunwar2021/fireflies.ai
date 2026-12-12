@@ -79,7 +79,7 @@ export function MeetingSubHeader({
   const visibleParticipants = meeting.participants.slice(0, 4);
 
   return (
-    <div className="bg-white dark:bg-[#1A1138] border-b border-slate-200 dark:border-[#2E2356] px-4 sm:px-6 py-3 shrink-0 no-print">
+    <div className="bg-white dark:bg-[#18181B] border-b border-slate-200 dark:border-[#27272E] px-4 sm:px-6 py-3 shrink-0 no-print">
       <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-400 dark:text-slate-500 mb-1.5">
         <Link
           href="/meetings"
@@ -110,7 +110,7 @@ export function MeetingSubHeader({
                   setEditingTitle(false);
                 }
               }}
-              className="text-[19px] sm:text-[21px] font-semibold text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-[#100730] border border-[#7A5AF8] rounded-lg px-2 py-0.5 focus:outline-none min-w-[260px]"
+              className="text-[19px] sm:text-[21px] font-semibold text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-[#111113] border border-[#7A5AF8] rounded-lg px-2 py-0.5 focus:outline-none min-w-[260px]"
             />
           ) : (
             <button
@@ -123,7 +123,7 @@ export function MeetingSubHeader({
             </button>
           )}
 
-          <span className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-slate-50 dark:bg-[#100730] border border-slate-200 dark:border-slate-700 text-[12px] font-medium text-slate-600 dark:text-slate-300 tabular-nums">
+          <span className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-slate-50 dark:bg-[#111113] border border-slate-200 dark:border-slate-700 text-[12px] font-medium text-slate-600 dark:text-slate-300 tabular-nums">
             <Calendar className="w-3.5 h-3.5 text-slate-400" />
             <span>
               {formatMeetingDate(meeting.meeting_date)} •{" "}
@@ -135,7 +135,7 @@ export function MeetingSubHeader({
             {visibleParticipants.map((p) => (
               <div
                 key={p.id}
-                className="inline-flex items-center gap-1.5 h-7 pl-1 pr-2.5 rounded-full bg-white dark:bg-[#100730] border border-slate-200 dark:border-slate-700 text-[12px] text-slate-700 dark:text-slate-200"
+                className="inline-flex items-center gap-1.5 h-7 pl-1 pr-2.5 rounded-full bg-white dark:bg-[#111113] border border-slate-200 dark:border-slate-700 text-[12px] text-slate-700 dark:text-slate-200"
               >
                 <span
                   style={{
@@ -156,7 +156,7 @@ export function MeetingSubHeader({
             <button
               type="button"
               onClick={onOpenEdit}
-              className="h-7 px-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] text-[12px] font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1 transition-colors"
+              className="h-7 px-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111113] text-[12px] font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1 transition-colors"
             >
               <Pencil className="w-3 h-3" />
               <span>Edit</span>
@@ -165,7 +165,7 @@ export function MeetingSubHeader({
         </div>
 
         <div className="flex items-center gap-2 shrink-0 flex-wrap">
-          <div className="inline-flex items-center bg-slate-100 dark:bg-[#100730] p-0.5 rounded-xl border border-slate-200 dark:border-[#2E2356]">
+          <div className="inline-flex items-center bg-slate-100 dark:bg-[#111113] p-0.5 rounded-xl border border-slate-200 dark:border-[#27272E]">
             {(
               [
                 { key: "summary", label: "Summary" },
@@ -196,14 +196,14 @@ export function MeetingSubHeader({
             <button
               type="button"
               onClick={() => setExportOpen((prev) => !prev)}
-              className="h-8 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] text-[13px] font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1.5 transition-colors"
+              className="h-8 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111113] text-[13px] font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1.5 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export</span>
               <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
             </button>
             {exportOpen && (
-              <div className="absolute right-0 mt-1.5 w-44 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1A1138] shadow-xl py-1 z-30">
+              <div className="absolute right-0 mt-1.5 w-44 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#18181B] shadow-xl py-1 z-30">
                 <button
                   type="button"
                   onClick={() => {
@@ -237,7 +237,7 @@ export function MeetingSubHeader({
                   <span>JSON Data</span>
                   <span className="text-[11px] text-slate-400">.JSON</span>
                 </button>
-                <div className="my-1 border-t border-slate-100 dark:border-[#2E2356]" />
+                <div className="my-1 border-t border-slate-100 dark:border-[#27272E]" />
                 <button
                   type="button"
                   onClick={() => {
@@ -261,7 +261,7 @@ export function MeetingSubHeader({
             onClick={onDelete}
             title="Delete meeting"
             aria-label="Delete meeting"
-            className="w-8 h-8 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111113] text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center justify-center transition-colors"
           >
             <Trash2 className="w-4 h-4" />
           </button>

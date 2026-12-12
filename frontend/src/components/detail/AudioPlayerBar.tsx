@@ -56,7 +56,7 @@ export function AudioPlayerBar({ audio, chapters }: AudioPlayerBarProps) {
   }, [chapters, audio.duration]);
 
   return (
-    <footer className="h-[72px] shrink-0 bg-white dark:bg-[#1A1138] border-t border-slate-200 dark:border-[#2E2356] px-4 sm:px-6 flex items-center justify-between gap-4 sm:gap-6 no-print">
+    <footer className="h-[72px] shrink-0 bg-white dark:bg-[#18181B] border-t border-slate-200 dark:border-[#27272E] px-4 sm:px-6 flex items-center justify-between gap-4 sm:gap-6 no-print">
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button
           type="button"
@@ -127,7 +127,7 @@ export function AudioPlayerBar({ audio, chapters }: AudioPlayerBarProps) {
           type="button"
           onClick={audio.cycleSpeed}
           title="Cycle playback speed"
-          className="h-7 px-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#100730] hover:bg-[#EDE9FE] dark:hover:bg-[#7A5AF8]/25 hover:text-[#6938EF] dark:hover:text-[#DDD6FE] text-[12px] font-medium text-slate-700 dark:text-slate-200 tabular-nums transition-colors"
+          className="h-7 px-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#111113] hover:bg-[#EDE9FE] dark:hover:bg-[#7A5AF8]/25 hover:text-[#6938EF] dark:hover:text-[#DDD6FE] text-[12px] font-medium text-slate-700 dark:text-slate-200 tabular-nums transition-colors"
         >
           {audio.speed}x
         </button>

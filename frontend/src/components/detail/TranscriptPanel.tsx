@@ -172,8 +172,8 @@ export function TranscriptPanel({
   };
 
   return (
-    <section className="bg-white dark:bg-[#1A1138] border border-slate-200 dark:border-[#2E2356] rounded-xl flex flex-col min-h-0 overflow-hidden h-full">
-      <div className="p-4 border-b border-slate-200 dark:border-[#2E2356] space-y-3 shrink-0">
+    <section className="bg-white dark:bg-[#18181B] border border-slate-200 dark:border-[#27272E] rounded-xl flex flex-col min-h-0 overflow-hidden h-full">
+      <div className="p-4 border-b border-slate-200 dark:border-[#27272E] space-y-3 shrink-0">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
             Transcript
@@ -187,7 +187,7 @@ export function TranscriptPanel({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search transcript..."
-                className="w-full h-8 pl-8 pr-16 bg-white dark:bg-[#100730] border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7A5AF8]"
+                className="w-full h-8 pl-8 pr-16 bg-white dark:bg-[#111113] border border-slate-200 dark:border-slate-700 rounded-xl text-[12.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#7A5AF8]"
               />
               {searchQuery.trim() && (
                 <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
@@ -226,7 +226,7 @@ export function TranscriptPanel({
               "h-7 px-2.5 rounded-full border text-[12px] font-medium whitespace-nowrap transition-colors",
               selectedSpeaker === "ALL"
                 ? "bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 border-[#7A5AF8] text-[#6938EF] dark:text-[#DDD6FE]"
-                : "bg-white dark:bg-[#100730] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                : "bg-white dark:bg-[#111113] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
             )}
           >
             All Speakers
@@ -240,7 +240,7 @@ export function TranscriptPanel({
                 "h-7 px-2.5 rounded-full border text-[12px] font-medium whitespace-nowrap transition-colors",
                 selectedSpeaker === name
                   ? "bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 border-[#7A5AF8] text-[#6938EF] dark:text-[#DDD6FE]"
-                  : "bg-white dark:bg-[#100730] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                  : "bg-white dark:bg-[#111113] border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
               )}
             >
               {name}
@@ -368,7 +368,7 @@ export function TranscriptPanel({
                           "rounded-lg border px-2.5 py-1.5 text-[12px] flex items-start justify-between gap-2",
                           ann.kind === "soundbite"
                             ? "border-[#7A5AF8]/30 bg-[#EDE9FE]/50 dark:bg-[#7A5AF8]/15 text-slate-800 dark:text-slate-200"
-                            : "border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#100730] text-slate-700 dark:text-slate-300"
+                            : "border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#111113] text-slate-700 dark:text-slate-300"
                         )}
                       >
                         <div className="min-w-0">
@@ -408,7 +408,7 @@ export function TranscriptPanel({
                           ? "Name or note for this soundbite clip..."
                           : "Add a team comment on this line..."
                       }
-                      className="flex-1 h-8 px-2.5 rounded-lg border border-[#7A5AF8] bg-white dark:bg-[#100730] text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none"
+                      className="flex-1 h-8 px-2.5 rounded-lg border border-[#7A5AF8] bg-white dark:bg-[#111113] text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none"
                     />
                     <button
                       type="submit"

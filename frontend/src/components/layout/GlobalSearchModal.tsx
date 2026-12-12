@@ -125,10 +125,10 @@ export function GlobalSearchModal() {
       onClick={closeSearch}
     >
       <div
-        className="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1A1138] shadow-2xl overflow-hidden flex flex-col max-h-[75vh]"
+        className="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#18181B] shadow-2xl overflow-hidden flex flex-col max-h-[75vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 h-14 border-b border-slate-200 dark:border-[#2E2356] shrink-0">
+        <div className="flex items-center gap-3 px-4 h-14 border-b border-slate-200 dark:border-[#27272E] shrink-0">
           <Search className="w-4.5 h-4.5 text-[#7A5AF8] shrink-0" />
           <input
             ref={inputRef}
@@ -251,7 +251,7 @@ export function GlobalSearchModal() {
           )}
         </div>
 
-        <div className="px-4 py-2.5 bg-slate-50 dark:bg-[#100730] border-t border-slate-200 dark:border-[#2E2356] flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
+        <div className="px-4 py-2.5 bg-slate-50 dark:bg-[#111113] border-t border-slate-200 dark:border-[#27272E] flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
           <span>Click a transcript match to jump directly to its timestamp</span>
           <span>ESC to close</span>
         </div>

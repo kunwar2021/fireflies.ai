@@ -118,10 +118,10 @@ export function EditMeetingModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1A1138] shadow-2xl overflow-hidden flex flex-col max-h-[88vh]"
+        className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#18181B] shadow-2xl overflow-hidden flex flex-col max-h-[88vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-[#2E2356] shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-[#27272E] shrink-0">
           <h2
             id="edit-meeting-title"
             className="text-[16px] font-semibold text-slate-900 dark:text-slate-100"
@@ -158,7 +158,7 @@ export function EditMeetingModal({
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] text-[13.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7A5AF8]"
+                className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111113] text-[13.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7A5AF8]"
               />
             </div>
 
@@ -176,7 +176,7 @@ export function EditMeetingModal({
                       "h-7 px-3 rounded-full border text-[12px] font-medium transition-colors",
                       channel === ch
                         ? "border-[#7A5AF8] bg-[#EDE9FE] dark:bg-[#7A5AF8]/25 text-[#6938EF] dark:text-[#DDD6FE]"
-                        : "border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] text-slate-600 dark:text-slate-300"
+                        : "border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111113] text-slate-600 dark:text-slate-300"
                     )}
                   >
                     {ch}
@@ -192,7 +192,7 @@ export function EditMeetingModal({
               >
                 Topic Tags
               </label>
-              <div className="min-h-9 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] flex flex-wrap items-center gap-1.5">
+              <div className="min-h-9 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111113] flex flex-wrap items-center gap-1.5">
                 {tags.map((tag) => (
                   <span
                     key={tag}
@@ -271,7 +271,7 @@ export function EditMeetingModal({
                     }
                   }}
                   placeholder="Participant name"
-                  className="flex-1 h-8 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7A5AF8]"
+                  className="flex-1 h-8 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111113] text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7A5AF8]"
                 />
                 <input
                   type="text"
@@ -284,7 +284,7 @@ export function EditMeetingModal({
                     }
                   }}
                   placeholder="Role (optional)"
-                  className="w-32 h-8 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#100730] text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7A5AF8]"
+                  className="w-32 h-8 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111113] text-[12.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#7A5AF8]"
                 />
                 <button
                   type="button"
@@ -298,11 +298,11 @@ export function EditMeetingModal({
             </div>
           </div>
 
-          <div className="px-6 py-4 bg-slate-50 dark:bg-[#100730] border-t border-slate-200 dark:border-[#2E2356] flex items-center justify-end gap-2.5 shrink-0">
+          <div className="px-6 py-4 bg-slate-50 dark:bg-[#111113] border-t border-slate-200 dark:border-[#27272E] flex items-center justify-end gap-2.5 shrink-0">
             <button
               type="button"
               onClick={onClose}
-              className="h-9 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1A1138] text-[13px] font-medium text-slate-700 dark:text-slate-200"
+              className="h-9 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#18181B] text-[13px] font-medium text-slate-700 dark:text-slate-200"
             >
               Cancel
             </button>
